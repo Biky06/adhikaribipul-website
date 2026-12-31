@@ -1,0 +1,116 @@
+{
+  "seo": {
+    "siteName": "Bipul Adhikari",
+    "title": "Bipul Adhikari — Programmer, Designer & Entrepreneur",
+    "description": "Official portfolio and AI concierge of Bipul Adhikari (adhikaribipul.com.np), Founder & CEO of WebCraft Studios Pvt. Ltd. Programmer, graphic designer, and software developer building digital experiences where code meets creativity.",
+    "keywords": [
+      "Bipul Adhikari",
+      "adhikaribipul.com.np",
+      "Bipul Adhikari programmer",
+      "Bipul Adhikari developer",
+      "Bipul Adhikari graphic designer",
+      "software developer Nepal",
+      "web developer Nepal",
+      "UI UX designer Nepal",
+      "WebCraft Studios",
+      "WebCraft Studios Nepal",
+      "AI web development Nepal",
+      "Next.js developer",
+      "brand identity designer"
+    ],
+    "ogImage": "/logo.png",
+    "twitterCreator": "@bipuladhikari",
+    "googleSiteVerification": "",
+    "gaMeasurementId": ""
+  },
+  "profile": {
+    "name": "Bipul Adhikari",
+    "domain": "adhikaribipul.com.np",
+    "eyebrow": "BIPUL ADHIKARI / DIGITAL CREATOR",
+    "tagline": "Building Digital Experiences Where Code Meets Creativity.",
+    "supportingText": "Programmer, graphic designer, software developer, and Founder & CEO of WebCraft Studios Pvt. Ltd. Bridging rigorous engineering with editorial design to craft scalable software, digital products, and enduring brand systems.",
+    "role": "Programmer • Graphic Designer • Software Developer • Entrepreneur",
+    "rolesList": [
+      "Software Development",
+      "Web Systems",
+      "UI/UX Design",
+      "Graphic Design",
+      "Brand Identity",
+      "Digital Products",
+      "AI & Automation",
+      "Entrepreneurship"
+    ],
+    "founderTitle": "Founder & CEO",
+    "companyName": "WebCraft Studios Pvt. Ltd.",
+    "companyTagline": "We Craft Ideas Into Reality.",
+    "companyUrl": "https://webcraftstudios.com",
+    "location": "Pokhara, Nepal (Available Worldwide)",
+    "email": "contact@adhikaribipul.com.np",
+    "editorialQuote": "I don't just build websites. I build digital experiences.",
+    "editorialParagraphs": [
+      "The modern digital landscape is saturated with generic templates and disconnected interfaces. True impact happens when clean code, deliberate design, and product intuition operate in complete harmony.",
+      "As both an engineer and a designer, I eliminate the friction between concept and execution. Every interaction is engineered for speed, every layout is composed with editorial precision, and every product is built with business scalability at its core.",
+      "Through WebCraft Studios Pvt. Ltd. and independent software ventures, I partner with forward-thinking teams worldwide to transform ambitious concepts into enduring digital realities."
+    ],
+    "socialLinks": [
+      {
+        "name": "GitHub",
+        "url": "https://github.com/bipuladhikari",
+        "handle": "@bipuladhikari",
+        "iconName": "github"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://linkedin.com/in/bipuladhikari",
+        "handle": "/in/bipuladhikari",
+        "iconName": "linkedin"
+      },
+      {
+        "name": "Twitter / X",
+        "url": "https://x.com/bipuladhikari",
+        "handle": "@bipuladhikari",
+        "iconName": "twitter"
+      },
+      {
+        "name": "WebCraft Studios",
+        "url": "https://webcraftstudios.com",
+        "handle": "webcraftstudios.com",
+        "iconName": "external"
+      },
+      {
+        "name": "Email",
+        "url": "mailto:contact@adhikaribipul.com.np",
+        "handle": "contact@adhikaribipul.com.np",
+        "iconName": "mail"
+      }
+    ],
+    "stats": [
+      {
+        "value": "5+",
+        "label": "Years Crafting Systems",
+        "helper": "Code & Visual Design"
+      },
+      {
+        "value": "40+",
+        "label": "Projects Delivered",
+        "helper": "Web, SaaS & Brand"
+      },
+      {
+        "value": "99+",
+        "label": "Performance Target",
+        "helper": "Core Web Vitals"
+      },
+      {
+        "value": "CEO",
+        "label": "WebCraft Studios",
+        "helper": "Pvt. Ltd. Leadership"
+      }
+    ]
+  },
+  "availability": {
+    "available": true,
+    "label": "Available for new projects",
+    "note": "Currently accepting select client engagements and WebCraft Studios retainers.",
+    "responseTime": "Replies within 24 hours"
+  }
+}
