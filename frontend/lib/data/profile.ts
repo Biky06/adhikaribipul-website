@@ -48,7 +48,7 @@ export const profileData: ProfileData = {
   companyTagline: 'We Craft Ideas Into Reality.',
   companyUrl: 'https://webcraftstudios.com',
   location: 'Pokhara, Nepal (Available Worldwide)',
-  email: 'contact@adhikaribipul.com.np',
+  email: 'keyapi522@gmail.com',
   editorialQuote: "I don't just build websites. I build digital experiences.",
   editorialParagraphs: [
     'The modern digital landscape is saturated with generic templates and disconnected interfaces. True impact happens when clean code, deliberate design, and product intuition operate in complete harmony.',
@@ -60,7 +60,7 @@ export const profileData: ProfileData = {
     { name: 'LinkedIn', url: 'https://linkedin.com/in/bipuladhikari', handle: '/in/bipuladhikari', iconName: 'linkedin' },
     { name: 'Twitter / X', url: 'https://x.com/bipuladhikari', handle: '@bipuladhikari', iconName: 'twitter' },
     { name: 'WebCraft Studios', url: 'https://webcraftstudios.com', handle: 'webcraftstudios.com', iconName: 'external' },
-    { name: 'Email', url: 'mailto:contact@adhikaribipul.com.np', handle: 'contact@adhikaribipul.com.np', iconName: 'mail' },
+    { name: 'Email', url: 'mailto:keyapi522@gmail.com', handle: 'keyapi522@gmail.com', iconName: 'mail' },
   ],
   stats: [
     { value: '5+', label: 'Years Crafting Systems', helper: 'Code & Visual Design' },

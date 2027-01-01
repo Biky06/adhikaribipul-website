@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Send, CheckCircle2, AlertCircle, Sparkles, Mail, MapPin, Globe } from 'lucide-react';
-import { submitContactInquiry } from '@/lib/api';
+import { submitContactInquiry, submitContactInquiryViaRelay } from '@/lib/api';
 import { Button } from '@/components/ui/Button';
 import { useAIChat } from '@/components/ai/AIChatContext';
 import { useSiteContent } from '@/components/cms/PublicContentProvider';
@@ -58,6 +58,29 @@ export const ContactForm: React.FC = () => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  const openMailFallback = () => {
+    const mailtoSubject = encodeURIComponent(
+      formData.subject.trim() || `New project inquiry from ${formData.name.trim()}`
+    );
+    const mailtoBody = encodeURIComponent(
+      [
+        `Name: ${formData.name}`,
+        `Email: ${formData.email}`,
+        `Service / Project Type: ${formData.projectType}`,
+        `Estimated Budget: ${formData.budget}`,
+        `Subject: ${formData.subject}`,
+        '',
+        'Project Details & Goals:',
+        formData.message,
+      ].join('\n')
+    );
+    window.location.href = `mailto:${profile.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+    setStatus('success');
+    setStatusMessage(
+      `Opening your email app to send this to ${profile.email}. If it doesn't open, please email ${profile.email} directly.`
+    );
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -68,26 +91,27 @@ export const ContactForm: React.FC = () => {
     }
 
     if (IS_STATIC_EXPORT) {
-      const mailtoSubject = encodeURIComponent(
-        formData.subject.trim() || `New project inquiry from ${formData.name.trim()}`
-      );
-      const mailtoBody = encodeURIComponent(
-        [
-          `Name: ${formData.name}`,
-          `Email: ${formData.email}`,
-          `Service / Project Type: ${formData.projectType}`,
-          `Estimated Budget: ${formData.budget}`,
-          `Subject: ${formData.subject}`,
-          '',
-          'Project Details & Goals:',
-          formData.message,
-        ].join('\n')
-      );
-      window.location.href = `mailto:${profile.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
-      setStatus('success');
-      setStatusMessage(
-        `Opening your email client to send your inquiry to ${profile.email}. If it doesn't open automatically, please email us directly.`
-      );
+      setIsLoading(true);
+      const relay = await submitContactInquiryViaRelay(formData);
+      setIsLoading(false);
+
+      if (relay.success) {
+        setStatus('success');
+        setStatusMessage(relay.message || `Your inquiry was delivered to ${profile.email}.`);
+        setFormData({
+          name: '',
+          email: '',
+          subject: '',
+          projectType: projectTypes[0],
+          budget: budgetRanges[4],
+          message: '',
+          _hp_company: '',
+        });
+        return;
+      }
+
+      // Relay unavailable — hand the composed message to the visitor's mail app.
+      openMailFallback();
       return;
     }
 
