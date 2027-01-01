@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAIChat } from '@/components/ai/AIChatContext';
 import { useProfile } from '@/components/cms/PublicContentProvider';
 import { openCommandPalette } from '@/components/ui/CommandPalette';
+import { asset } from '@/lib/asset';
 
 const navItems = [
   { label: 'Home', href: '/' },
@@ -49,7 +50,7 @@ export const Navbar: React.FC = () => {
           >
             <div className="w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
               <Image
-                src="/logo.png"
+                src={asset('/logo.png')}
                 alt="Bipul Adhikari Logo"
                 width={40}
                 height={40}

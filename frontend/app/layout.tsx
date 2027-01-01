@@ -11,8 +11,10 @@ import {
   getProfilePageSchema,
 } from '@/lib/seo';
 import { getSiteContent } from '@/lib/cms/store';
+import { asset } from '@/lib/asset';
 
 // Content is CMS-driven, so render on demand to reflect edits immediately.
+// The static export build rewrites this value (see scripts/export-static.mjs).
 export const dynamic = 'force-dynamic';
 
 const inter = Inter({
@@ -37,6 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { settings } = getSiteContent();
   const { seo, profile } = settings;
   const url = `https://${profile.domain.replace(/^https?:\/\//, '')}`;
+  const ogImageUrl = seo.ogImage.startsWith('/') ? asset(seo.ogImage) : seo.ogImage;
 
   return {
     metadataBase: new URL(url),
@@ -53,8 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: '/',
     },
     icons: {
-      icon: '/logo.png',
-      apple: '/logo.png',
+      icon: asset('/logo.png'),
+      apple: asset('/logo.png'),
     },
     openGraph: {
       title: seo.title,
@@ -63,14 +66,14 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: `${seo.siteName} — ${profile.domain}`,
       locale: 'en_US',
       type: 'website',
-      images: [{ url: seo.ogImage, width: 512, height: 512, alt: `${seo.siteName} Logo` }],
+      images: [{ url: ogImageUrl, width: 512, height: 512, alt: `${seo.siteName} Logo` }],
     },
     twitter: {
       card: 'summary_large_image',
       title: seo.title,
       description: seo.description,
       creator: seo.twitterCreator,
-      images: [seo.ogImage],
+      images: [ogImageUrl],
     },
     robots: {
       index: true,

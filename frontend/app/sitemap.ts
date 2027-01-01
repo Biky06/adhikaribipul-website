@@ -2,7 +2,8 @@ import { MetadataRoute } from 'next';
 import { getProjects } from '@/lib/cms/store';
 import { getSiteUrl } from '@/lib/seo';
 
-// Reflect CMS additions (e.g. new projects) immediately instead of at build time.
+// Reflect CMS additions immediately on the server. The static export build
+// rewrites this value (see scripts/export-static.mjs).
 export const dynamic = 'force-dynamic';
 
 export default function sitemap(): MetadataRoute.Sitemap {

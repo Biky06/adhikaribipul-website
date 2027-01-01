@@ -3,9 +3,15 @@ node_modules/
 
 # Next.js / build output
 .next/
+.next-export/
 out/
 build/
 dist/
+
+# Temporary artifacts from the GitHub Pages export script
+frontend/middleware.ts.bak
+frontend/app/_api/
+frontend/app/_admin/
 
 # Environment files (never commit secrets)
 .env

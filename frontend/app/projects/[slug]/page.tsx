@@ -21,6 +21,10 @@ interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export function generateStaticParams() {
+  return getProjects().map((p) => ({ slug: p.slug }));
+}
+
 export async function generateMetadata({ params }: CaseStudyPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);

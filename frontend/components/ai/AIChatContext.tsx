@@ -38,6 +38,10 @@ const INITIAL_MESSAGE: ChatMessage = {
 
 const AIChatContext = createContext<AIChatContextValue | null>(null);
 
+// Static hosting has no /api/chat. The local advisor (lib/ai/advisor.ts) is not
+// browser-safe (it reads CMS content via fs), so we point users to /contact instead.
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true';
+
 export const AIChatProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
@@ -60,6 +64,22 @@ export const AIChatProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       setLoading(true);
 
       try {
+        if (IS_STATIC_EXPORT) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `a_${Date.now()}`,
+              role: 'assistant',
+              content:
+                "I'm running in a lightweight static version of the site, so I can't answer live questions right now. For a tailored response from Bipul, please share your project brief on **/contact** — he reviews every inquiry personally.",
+              matchedServices: [],
+              followUps: ['How do I reach Bipul?', 'What services are available?'],
+              mode: 'concierge',
+            },
+          ]);
+          return;
+        }
+
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

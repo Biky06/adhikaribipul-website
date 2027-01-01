@@ -19,6 +19,7 @@ import { FormattedMessage } from '@/components/ai/AIChatDrawer';
 import { useSiteContent } from '@/components/cms/PublicContentProvider';
 import { motion } from 'framer-motion';
 import { EXPO_EASE } from '@/components/ui/MotionPrimitives';
+import { asset } from '@/lib/asset';
 
 const QUICK_TOPICS = [
   {
@@ -121,7 +122,7 @@ export default function AdkNovaPage() {
           <div className="p-5 rounded-3xl bg-[#0D1017] border border-white/10 space-y-4">
             <div className="flex items-center gap-3 pb-3 border-b border-white/8">
               <Image
-                src="/logo.png"
+                src={asset('/logo.png')}
                 alt="Bipul Adhikari"
                 width={38}
                 height={38}

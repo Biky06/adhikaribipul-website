@@ -12,6 +12,7 @@ import { useProfile } from '@/components/cms/PublicContentProvider';
 import { AvailabilityBadge } from '@/components/ui/AvailabilityBadge';
 import { motion } from 'framer-motion';
 import { Reveal, EXPO_EASE } from '@/components/ui/MotionPrimitives';
+import { asset } from '@/lib/asset';
 
 export default function AboutPage() {
   const { openChat } = useAIChat();
@@ -72,7 +73,7 @@ export default function AboutPage() {
             <div className="glass-card relative rounded-3xl overflow-hidden p-3 shadow-2xl">
               <div className="relative aspect-[4/4.5] rounded-2xl overflow-hidden">
                 <Image
-                  src="/bipul-adhikari.jpg"
+                  src={asset('/bipul-adhikari.jpg')}
                   alt="Bipul Adhikari — Founder & CEO of WebCraft Studios"
                   fill
                   className="object-cover"

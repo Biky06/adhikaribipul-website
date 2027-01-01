@@ -16,6 +16,9 @@ const budgetRanges = [
   'Flexible / Discussion',
 ];
 
+// Static hosting has no /api/contact, so fall back to a mailto handoff.
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true';
+
 export const ContactForm: React.FC = () => {
   const searchParams = useSearchParams();
   const { openChat } = useAIChat();
@@ -61,6 +64,30 @@ export const ContactForm: React.FC = () => {
     if (!formData.name.trim() || !formData.email.trim() || formData.message.trim().length < 10) {
       setStatus('error');
       setStatusMessage('Please fill in your name, email, and a short message (at least 10 characters).');
+      return;
+    }
+
+    if (IS_STATIC_EXPORT) {
+      const mailtoSubject = encodeURIComponent(
+        formData.subject.trim() || `New project inquiry from ${formData.name.trim()}`
+      );
+      const mailtoBody = encodeURIComponent(
+        [
+          `Name: ${formData.name}`,
+          `Email: ${formData.email}`,
+          `Service / Project Type: ${formData.projectType}`,
+          `Estimated Budget: ${formData.budget}`,
+          `Subject: ${formData.subject}`,
+          '',
+          'Project Details & Goals:',
+          formData.message,
+        ].join('\n')
+      );
+      window.location.href = `mailto:${profile.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+      setStatus('success');
+      setStatusMessage(
+        `Opening your email client to send your inquiry to ${profile.email}. If it doesn't open automatically, please email us directly.`
+      );
       return;
     }
 

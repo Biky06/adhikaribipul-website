@@ -17,6 +17,7 @@ import { AvailabilityBadge } from '@/components/ui/AvailabilityBadge';
 import { useSiteContent } from '@/components/cms/PublicContentProvider';
 import { useAIChat } from '@/components/ai/AIChatContext';
 import { Reveal, EXPO_EASE } from '@/components/ui/MotionPrimitives';
+import { asset } from '@/lib/asset';
 
 export default function HomePage() {
   const { openChat } = useAIChat();
@@ -61,7 +62,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-3 p-1.5 pr-4 rounded-full bg-[#10141E]/90 border border-white/12 shadow-lg backdrop-blur-md"
               >
                 <Image
-                  src="/bipul-adhikari.jpg"
+                  src={asset('/bipul-adhikari.jpg')}
                   alt="Bipul Adhikari"
                   width={34}
                   height={34}

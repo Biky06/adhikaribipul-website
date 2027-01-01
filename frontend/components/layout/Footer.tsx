@@ -7,6 +7,7 @@ import { ArrowUpRight, Mail, Sparkles, Lock } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterXIcon } from '@/components/ui/Icons';
 import { useAIChat } from '@/components/ai/AIChatContext';
 import { useProfile } from '@/components/cms/PublicContentProvider';
+import { asset } from '@/lib/asset';
 
 const socialIconMap = {
   github: GithubIcon,
@@ -14,6 +15,9 @@ const socialIconMap = {
   twitter: TwitterXIcon,
   mail: Mail,
 } as const;
+
+// Static export has no admin/server routes, so hide the CMS link.
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true';
 
 export const Footer: React.FC = () => {
   const { openChat } = useAIChat();
@@ -31,7 +35,7 @@ export const Footer: React.FC = () => {
             <Link href="/" className="inline-flex items-center gap-3 group">
               <div className="w-10 h-10 flex items-center justify-center">
                 <Image
-                  src="/logo.png"
+                  src={asset('/logo.png')}
                   alt="Bipul Adhikari Logo"
                   width={40}
                   height={40}
@@ -174,14 +178,16 @@ export const Footer: React.FC = () => {
             <p className="font-mono text-gray-400">
               Engineered by WebCraft Studios Pvt. Ltd.
             </p>
-            <Link
-              href="/admin/login"
-              className="inline-flex items-center gap-1.5 font-mono text-gray-500 hover:text-amber-300 transition-colors"
-              aria-label="Admin CMS login"
-            >
-              <Lock className="w-3 h-3" />
-              <span>Admin</span>
-            </Link>
+            {!IS_STATIC_EXPORT && (
+              <Link
+                href="/admin/login"
+                className="inline-flex items-center gap-1.5 font-mono text-gray-500 hover:text-amber-300 transition-colors"
+                aria-label="Admin CMS login"
+              >
+                <Lock className="w-3 h-3" />
+                <span>Admin</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>
