@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { Loader2, Save, Save as SaveIcon } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ImageIcon, Loader2, RotateCcw, Save, Save as SaveIcon, Upload } from 'lucide-react';
 import { adminApi } from '@/lib/cms/adminClient';
 import type { CmsSettings } from '@/lib/cms/types';
+import { asset } from '@/lib/asset';
 import { AdminButton, AdminCard, FieldLabel, StatusBanner, inputClass } from './AdminUI';
 
 type Tab = 'seo' | 'profile' | 'availability';
@@ -46,6 +47,94 @@ function JsonEditor({
         className={`${inputClass} font-mono text-xs resize-y min-h-[140px]`}
       />
       {error && <p className="text-[11px] text-red-400 mt-1">{error}</p>}
+    </div>
+  );
+}
+
+const DEFAULT_PHOTO = '/bipul-adhikari.jpg';
+
+function PhotoField({ value, onChange }: { value: string; onChange: (path: string) => void }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const upload = async (file: File) => {
+    setUploading(true);
+    setError(null);
+    try {
+      const { path } = await adminApi.uploadImage(file);
+      onChange(path);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div className="sm:col-span-2">
+      <FieldLabel help="Shown in the About section and the home-page header. Upload an image or paste an image URL.">
+        Profile Photo
+      </FieldLabel>
+      <div className="flex flex-col sm:flex-row gap-4">
+        <div className="relative w-28 h-32 rounded-2xl overflow-hidden bg-black/40 border border-white/10 shrink-0">
+          {value ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={asset(value)} alt="Profile preview" className="w-full h-full object-cover" />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-gray-600">
+              <ImageIcon className="w-6 h-6" />
+            </div>
+          )}
+        </div>
+
+        <div className="flex-1 min-w-0 space-y-3">
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => inputRef.current?.click()}
+              disabled={uploading}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+              {uploading ? 'Uploading…' : value ? 'Change photo' : 'Add new photo'}
+            </button>
+            {value && value !== DEFAULT_PHOTO && (
+              <button
+                type="button"
+                onClick={() => onChange(DEFAULT_PHOTO)}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-gray-300 hover:text-white transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                Reset to default
+              </button>
+            )}
+            <input
+              ref={inputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) void upload(file);
+                e.target.value = '';
+              }}
+            />
+          </div>
+
+          <input
+            className={inputClass}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder="/uploads/photo.jpg or https://…"
+          />
+
+          {error && <p className="text-[11px] text-red-400">{error}</p>}
+          <p className="text-[11px] text-gray-500">
+            JPG, PNG, WebP, GIF or AVIF · up to 5 MB. Click Save Settings to publish the change.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
@@ -171,6 +260,10 @@ export function SettingsManager() {
       {tab === 'profile' && (
         <AdminCard>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <PhotoField
+              value={settings.profile.photo}
+              onChange={(photo) => updateProfile({ photo })}
+            />
             <div>
               <FieldLabel>Full Name</FieldLabel>
               <input className={inputClass} value={settings.profile.name} onChange={(e) => updateProfile({ name: e.target.value })} />

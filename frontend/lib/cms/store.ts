@@ -1,6 +1,13 @@
 import fs from 'fs';
 import path from 'path';
-import type { CmsSettings, Testimonial, Inquiry, Project, ServiceItem } from './types';
+import type {
+  AdminCredential,
+  CmsSettings,
+  Testimonial,
+  Inquiry,
+  Project,
+  ServiceItem,
+} from './types';
 import {
   defaultSettings,
   defaultProjects,
@@ -95,6 +102,36 @@ export function getInquiries(): Inquiry[] {
 
 export function saveInquiries(items: Inquiry[]): Inquiry[] {
   return writeJson('inquiries', items);
+}
+
+/* ------------------------------ Admin credential ----------------------------- */
+
+/**
+ * Returns the stored admin credential, or null when no password has been set yet
+ * (in which case the ADMIN_PASSWORD env value / built-in default still applies).
+ */
+export function getAdminCredential(): AdminCredential | null {
+  try {
+    const file = fileFor('admin');
+    if (!fs.existsSync(file)) return null;
+    const raw = fs.readFileSync(file, 'utf-8');
+    if (!raw.trim()) return null;
+    const parsed = JSON.parse(raw) as Partial<AdminCredential>;
+    if (!parsed.passwordHash || !parsed.salt) return null;
+    return {
+      passwordHash: parsed.passwordHash,
+      salt: parsed.salt,
+      iterations: parsed.iterations ?? 120000,
+      updatedAt: parsed.updatedAt ?? '',
+    };
+  } catch (err) {
+    console.error('[CMS] Failed to read admin.json credential:', err);
+    return null;
+  }
+}
+
+export function saveAdminCredential(credential: AdminCredential): AdminCredential {
+  return writeJson('admin', credential);
 }
 
 /* ---------------------------------- Helpers ---------------------------------- */

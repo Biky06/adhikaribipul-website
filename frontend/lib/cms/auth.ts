@@ -1,4 +1,7 @@
-// HMAC-signed session cookie. Web Crypto keeps it usable on both Edge and Node.
+// HMAC-signed session cookie and password hashing. Web Crypto keeps both usable on
+// Edge and Node, and this module stays free of `fs` so middleware can import it.
+
+import type { AdminCredential } from './types';
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -24,7 +27,7 @@ function toBase64Url(bytes: Uint8Array): string {
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-function fromBase64Url(value: string): Uint8Array {
+function fromBase64Url(value: string): Uint8Array<ArrayBuffer> {
   const padded = value.length % 4 ? value + '='.repeat(4 - (value.length % 4)) : value;
   const binary = atob(padded.replace(/-/g, '+').replace(/_/g, '/'));
   const bytes = new Uint8Array(binary.length);
@@ -79,4 +82,60 @@ export async function verifySessionToken(token?: string | null): Promise<boolean
   } catch {
     return false;
   }
+}
+
+/* -------------------------------- Passwords -------------------------------- */
+
+export const PASSWORD_MIN_LENGTH = 8;
+const PBKDF2_ITERATIONS = 120_000;
+
+/** Length-checked, constant-time-ish string comparison. */
+function timingSafeStringEquals(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let mismatch = 0;
+  for (let i = 0; i < a.length; i += 1) mismatch |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return mismatch === 0;
+}
+
+async function derivePasswordHash(
+  password: string,
+  salt: Uint8Array<ArrayBuffer>,
+  iterations: number
+): Promise<string> {
+  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, [
+    'deriveBits',
+  ]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+    key,
+    256
+  );
+  return toBase64Url(new Uint8Array(bits));
+}
+
+export async function createPasswordHash(password: string): Promise<AdminCredential> {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  return {
+    passwordHash: await derivePasswordHash(password, salt, PBKDF2_ITERATIONS),
+    salt: toBase64Url(salt),
+    iterations: PBKDF2_ITERATIONS,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+export async function verifyPasswordAgainstCredential(
+  password: string,
+  credential: AdminCredential
+): Promise<boolean> {
+  const candidate = await derivePasswordHash(
+    password,
+    fromBase64Url(credential.salt),
+    credential.iterations || PBKDF2_ITERATIONS
+  );
+  return timingSafeStringEquals(candidate, credential.passwordHash);
+}
+
+/** Compares against the plaintext env/default password used before one was ever set. */
+export function verifyBootstrapPassword(password: string): boolean {
+  return timingSafeStringEquals(password, getAdminPassword());
 }

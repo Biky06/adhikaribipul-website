@@ -59,6 +59,36 @@ export const adminApi = {
       body: JSON.stringify(settings),
     }).then((r) => r.settings),
 
+  passwordStatus: () =>
+    request<{ usingDefault: boolean; updatedAt: string | null }>('/api/admin/password'),
+
+  changePassword: (currentPassword: string, newPassword: string, confirmPassword: string) =>
+    request<{ success: boolean; updatedAt: string; message: string }>('/api/admin/password', {
+      method: 'PUT',
+      body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
+    }),
+
+  uploadImage: async (file: File) => {
+    const body = new FormData();
+    body.append('file', file);
+    let res: Response;
+    try {
+      res = await fetch('/api/admin/upload', {
+        method: 'POST',
+        body,
+        cache: 'no-store',
+        credentials: 'same-origin',
+      });
+    } catch {
+      throw new Error('Network error — could not reach the server.');
+    }
+    const data = (await res.json().catch(() => ({}))) as { success?: boolean; path?: string; error?: string };
+    if (!res.ok || !data.success || !data.path) {
+      throw new Error(data.error || `Upload failed (${res.status})`);
+    }
+    return data as { success: true; path: string };
+  },
+
   stats: () =>
     request<{
       counts: {

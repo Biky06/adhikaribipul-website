@@ -31,6 +31,7 @@ export const defaultSettings: CmsSettings = {
   },
   profile: {
     name: profileData.name,
+    photo: '/bipul-adhikari.jpg',
     domain: profileData.domain,
     eyebrow: profileData.eyebrow,
     tagline: profileData.tagline,

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -10,6 +10,7 @@ import {
   Quote,
   Inbox,
   Settings,
+  ShieldCheck,
   LogOut,
   ExternalLink,
   Menu,
@@ -25,6 +26,7 @@ const links = [
   { href: '/admin/testimonials', label: 'Testimonials', icon: Quote },
   { href: '/admin/inquiries', label: 'Inquiries', icon: Inbox },
   { href: '/admin/settings', label: 'Settings', icon: Settings },
+  { href: '/admin/security', label: 'Security', icon: ShieldCheck },
 ];
 
 export function AdminSidebar() {

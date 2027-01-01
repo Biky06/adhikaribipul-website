@@ -19,6 +19,9 @@ frontend/app/_admin/
 .env*.local
 *.env.local
 
+# Admin credential written by the CMS password screen (contains a hash)
+frontend/content/admin.json
+
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts

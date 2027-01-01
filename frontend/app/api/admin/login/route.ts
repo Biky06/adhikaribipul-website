@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  createSessionToken,
-  getAdminPassword,
-  SESSION_COOKIE,
-  SESSION_MAX_AGE,
-} from '@/lib/cms/auth';
+import { createSessionToken, SESSION_COOKIE, SESSION_MAX_AGE } from '@/lib/cms/auth';
+import { verifyAdminPassword } from '@/lib/cms/adminAuth';
+
+export const runtime = 'nodejs';
 
 export async function POST(req: NextRequest) {
   let password = '';
@@ -15,7 +13,7 @@ export async function POST(req: NextRequest) {
     password = '';
   }
 
-  if (!password || password !== getAdminPassword()) {
+  if (!(await verifyAdminPassword(password))) {
     return NextResponse.json(
       { success: false, error: 'Incorrect password. Please try again.' },
       { status: 401 }

@@ -31,6 +31,8 @@ export interface CmsSeo {
 
 export interface CmsProfile {
   name: string;
+  /** About-section portrait. Local path (e.g. /uploads/bipul.jpg) or full URL. */
+  photo: string;
   domain: string;
   eyebrow: string;
   tagline: string;
@@ -71,6 +73,14 @@ export interface Testimonial {
   quote: string;
   rating: number;
   featured: boolean;
+}
+
+/** Stored admin credential. Only the derived hash is persisted, never the password. */
+export interface AdminCredential {
+  passwordHash: string;
+  salt: string;
+  iterations: number;
+  updatedAt: string;
 }
 
 export interface Inquiry {

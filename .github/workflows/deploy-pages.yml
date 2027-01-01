@@ -36,11 +36,14 @@ jobs:
           # Repo secret: routes contact-form inquiries to the owner's inbox
           # from static hosting, which has no /api/contact.
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
+          # Serve from the custom-domain root instead of the /<repo> sub-path.
+          CUSTOM_DOMAIN: 'true'
         run: node scripts/export-static.mjs
 
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+          cname: adhikaribipul.com.np
 
       - uses: actions/upload-pages-artifact@v3
         with:

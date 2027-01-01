@@ -4,7 +4,10 @@ import type { NextConfig } from 'next';
 // server-only routes (see scripts/export-static.mjs) and is served from a
 // project sub-path. Local dev and server deploys keep the full app untouched.
 const isStaticExport = process.env.STATIC_EXPORT === 'true';
-const basePath = process.env.BASE_PATH || '/adhikaribipul-website';
+// A custom domain serves the project site from the domain root (no sub-path),
+// while the default github.io URL serves it under the repository name.
+const useCustomDomain = process.env.CUSTOM_DOMAIN === 'true';
+const basePath = useCustomDomain ? '' : process.env.BASE_PATH || '/adhikaribipul-website';
 
 const nextConfig: NextConfig = {
   images: {

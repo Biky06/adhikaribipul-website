@@ -62,8 +62,8 @@ export default function HomePage() {
                 className="inline-flex items-center gap-3 p-1.5 pr-4 rounded-full bg-[#10141E]/90 border border-white/12 shadow-lg backdrop-blur-md"
               >
                 <Image
-                  src={asset('/bipul-adhikari.jpg')}
-                  alt="Bipul Adhikari"
+                  src={asset(profile.photo || '/bipul-adhikari.jpg')}
+                  alt={profile.name}
                   width={34}
                   height={34}
                   className="w-8 h-8 rounded-full object-cover border border-amber-400/60"

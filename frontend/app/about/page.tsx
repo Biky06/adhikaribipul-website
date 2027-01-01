@@ -73,8 +73,8 @@ export default function AboutPage() {
             <div className="glass-card relative rounded-3xl overflow-hidden p-3 shadow-2xl">
               <div className="relative aspect-[4/4.5] rounded-2xl overflow-hidden">
                 <Image
-                  src={asset('/bipul-adhikari.jpg')}
-                  alt="Bipul Adhikari — Founder & CEO of WebCraft Studios"
+                  src={asset(profile.photo || '/bipul-adhikari.jpg')}
+                  alt={`${profile.name} — ${profile.founderTitle} of ${profile.companyName}`}
                   fill
                   className="object-cover"
                   priority

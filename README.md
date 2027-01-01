@@ -63,7 +63,7 @@ npm start
 
 Log in at **`/admin/login`** (visiting `/admin` will redirect you there).
 
-- Default password: `admin123` — change it with the `ADMIN_PASSWORD` environment variable.
+- The initial password comes from the `ADMIN_PASSWORD` value in your `.env.local` (see `.env.local.example`). Change it from the **Security** screen inside the panel — the new password is stored hashed and the environment value stops being used.
 - Manage projects, services, testimonials, site settings, and read incoming inquiries.
 - Edits are persisted to the JSON files in `content/` and picked up by the public site on the next request.
 
