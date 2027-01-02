@@ -124,6 +124,12 @@ export const adminApi = {
         inquiries: number;
         newInquiries: number;
       };
+      analytics: {
+        totalViews: number;
+        todayViews: number;
+        last7Days: Array<{ date: string; views: number }>;
+        lastViewedAt: string;
+      };
       recentInquiries: Array<Record<string, unknown>>;
     }>('/api/admin/stats'),
 };

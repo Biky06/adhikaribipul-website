@@ -14,6 +14,7 @@ import type {
   Inquiry,
   Project,
   ServiceItem,
+  SiteAnalytics,
 } from './types';
 
 export const defaultSettings: CmsSettings = {
@@ -185,3 +186,8 @@ export const defaultNova: CmsNova = {
 // Testimonials start empty so the owner can publish only genuine client endorsements.
 export const defaultTestimonials: Testimonial[] = [];
 export const defaultInquiries: Inquiry[] = [];
+export const defaultAnalytics: SiteAnalytics = {
+  totalViews: 0,
+  dailyViews: {},
+  lastViewedAt: '',
+};

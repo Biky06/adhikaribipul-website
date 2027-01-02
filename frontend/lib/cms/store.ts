@@ -11,6 +11,7 @@ import type {
   Inquiry,
   Project,
   ServiceItem,
+  SiteAnalytics,
 } from './types';
 import {
   defaultAbout,
@@ -22,6 +23,7 @@ import {
   defaultServices,
   defaultTestimonials,
   defaultInquiries,
+  defaultAnalytics,
 } from './defaults';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
@@ -164,6 +166,33 @@ export function getInquiries(): Inquiry[] {
 
 export function saveInquiries(items: Inquiry[]): Inquiry[] {
   return writeJson('inquiries', items);
+}
+
+/* --------------------------------- Analytics --------------------------------- */
+
+function todayKey(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function getAnalytics(): SiteAnalytics {
+  const stored = readJson<Partial<SiteAnalytics>>('analytics', defaultAnalytics);
+  return {
+    totalViews: typeof stored.totalViews === 'number' ? stored.totalViews : 0,
+    dailyViews:
+      stored.dailyViews && typeof stored.dailyViews === 'object' ? stored.dailyViews : {},
+    lastViewedAt: typeof stored.lastViewedAt === 'string' ? stored.lastViewedAt : '',
+  };
+}
+
+/** Increments the total and daily page-view counters by one. */
+export function recordPageView(): SiteAnalytics {
+  const current = getAnalytics();
+  const day = todayKey();
+  return writeJson('analytics', {
+    totalViews: current.totalViews + 1,
+    dailyViews: { ...current.dailyViews, [day]: (current.dailyViews[day] || 0) + 1 },
+    lastViewedAt: new Date().toISOString(),
+  });
 }
 
 /* ------------------------------ Admin credential ----------------------------- */

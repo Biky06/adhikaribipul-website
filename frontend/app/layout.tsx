@@ -4,6 +4,7 @@ import './globals.css';
 import { SiteChrome } from '@/components/layout/SiteChrome';
 import { AIChatProvider } from '@/components/ai/AIChatContext';
 import { PublicContentProvider } from '@/components/cms/PublicContentProvider';
+import { ViewTracker } from '@/components/analytics/ViewTracker';
 import {
   getPersonSchema,
   getOrganizationSchema,
@@ -152,6 +153,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         >
           <PublicContentProvider content={content}>
+            <ViewTracker />
             <SiteChrome>{children}</SiteChrome>
           </PublicContentProvider>
         </AIChatProvider>

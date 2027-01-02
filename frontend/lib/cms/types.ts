@@ -166,4 +166,14 @@ export interface Inquiry {
   userAgent?: string;
 }
 
+/** File-backed site traffic counter surfaced in the admin dashboard. */
+export interface SiteAnalytics {
+  /** Total tracked page views across the public site. */
+  totalViews: number;
+  /** Page views keyed by ISO date (YYYY-MM-DD). */
+  dailyViews: Record<string, number>;
+  /** ISO timestamp of the most recent tracked view. */
+  lastViewedAt: string;
+}
+
 export type CmsCollection = 'projects' | 'services' | 'testimonials' | 'inquiries';

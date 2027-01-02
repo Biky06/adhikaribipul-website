@@ -10,6 +10,7 @@ import {
   Sparkles,
   Loader2,
   ArrowUpRight,
+  Eye,
 } from 'lucide-react';
 import { adminApi } from '@/lib/cms/adminClient';
 import { AdminCard } from './AdminUI';
@@ -22,6 +23,12 @@ interface Stats {
     testimonials: number;
     inquiries: number;
     newInquiries: number;
+  };
+  analytics: {
+    totalViews: number;
+    todayViews: number;
+    last7Days: Array<{ date: string; views: number }>;
+    lastViewedAt: string;
   };
   recentInquiries: Array<{
     id: string;
@@ -91,6 +98,49 @@ export function DashboardOverview() {
           );
         })}
       </div>
+
+      <AdminCard>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+            <Eye className="w-4 h-4 text-blue-400" /> Site Views
+          </h2>
+          <span className="text-xs text-gray-500">All time</span>
+        </div>
+        {(() => {
+          const days = stats.analytics.last7Days;
+          const maxViews = Math.max(...days.map((d) => d.views), 1);
+          return (
+            <div className="flex flex-col sm:flex-row sm:items-end gap-6">
+              <div className="shrink-0">
+                <p className="text-4xl font-bold text-white font-mono">
+                  {stats.analytics.totalViews.toLocaleString()}
+                </p>
+                <p className="text-sm text-gray-400 mt-1">Total page views</p>
+                <p className="text-xs text-emerald-400 mt-2">
+                  +{stats.analytics.todayViews.toLocaleString()} today
+                </p>
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-end gap-2 h-24">
+                  {days.map((d) => (
+                    <div key={d.date} className="flex-1 flex flex-col items-center justify-end gap-1.5">
+                      <div
+                        className="w-full bg-blue-500/70 rounded-t"
+                        style={{ height: `${Math.max(Math.round((d.views / maxViews) * 72), 3)}px` }}
+                        title={`${d.views} views on ${d.date}`}
+                      />
+                      <span className="text-[10px] text-gray-500">
+                        {new Date(d.date).toLocaleDateString(undefined, { weekday: 'short' }).slice(0, 2)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-[11px] text-gray-500 mt-1.5">Last 7 days</p>
+              </div>
+            </div>
+          );
+        })()}
+      </AdminCard>
 
       <AdminCard>
         <div className="flex items-center justify-between mb-4">
