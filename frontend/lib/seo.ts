@@ -1,10 +1,15 @@
-import { getSettings } from './cms/store';
+import { getSettings, getServices } from './cms/store';
 import type { Project } from './cms/types';
 
 export function getSiteUrl(): string {
   const { profile } = getSettings();
   const raw = profile.domain?.trim() || 'adhikaribipul.com.np';
   return raw.startsWith('http') ? raw.replace(/\/$/, '') : `https://${raw.replace(/\/$/, '')}`;
+}
+
+/** Absolute URL for the OG/logo image, whether the CMS stores a path or a full URL. */
+function getImageUrl(path: string): string {
+  return path.startsWith('http') ? path : `${getSiteUrl()}${path.startsWith('/') ? '' : '/'}${path}`;
 }
 
 export function getPersonSchema() {
@@ -34,20 +39,77 @@ export function getPersonSchema() {
 }
 
 export function getOrganizationSchema() {
-  const { profile } = getSettings();
+  const { profile, seo } = getSettings();
+  const url = getSiteUrl();
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: profile.companyName,
     alternateName: 'WebCraft Studios',
     url: profile.companyUrl,
+    logo: { '@type': 'ImageObject', url: getImageUrl(seo.ogImage) },
+    email: profile.email,
+    slogan: profile.companyTagline,
     founder: {
       '@type': 'Person',
       name: profile.name,
     },
-    slogan: profile.companyTagline,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: profile.location,
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: profile.email,
+      availableLanguage: ['English'],
+    },
+    sameAs: profile.socialLinks.map((s) => s.url),
     description:
       'Premier digital software development and creative design agency specializing in modern web systems, SaaS products, AI workflows, UI/UX architecture, and brand identities.',
+    '@id': `${url}/#organization`,
+  };
+}
+
+/**
+ * Entity search engines and ad platforms use to understand the business and its
+ * catalogue of services — a key signal for brand/lead-generation campaigns.
+ */
+export function getProfessionalServiceSchema() {
+  const { profile, seo } = getSettings();
+  const url = getSiteUrl();
+  const services = getServices();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: profile.companyName,
+    alternateName: profile.name,
+    url,
+    image: getImageUrl(seo.ogImage),
+    email: profile.email,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: profile.location,
+    },
+    areaServed: 'Worldwide',
+    priceRange: '$$',
+    currenciesAccepted: 'USD',
+    knowsAbout: profile.rolesList,
+    founder: { '@type': 'Person', name: profile.name, url },
+    sameAs: profile.socialLinks.map((s) => s.url),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${profile.companyName} Services`,
+      itemListElement: services.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: service.title,
+          description: service.shortDesc,
+          url: `${url}/services#${service.id}`,
+        },
+      })),
+    },
   };
 }
 

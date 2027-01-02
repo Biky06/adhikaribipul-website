@@ -41,6 +41,9 @@ export const defaultSettings: CmsSettings = {
     twitterCreator: '@bipuladhikari',
     googleSiteVerification: '',
     gaMeasurementId: '',
+    googleAdsId: '',
+    googleAdsConversionLabel: '',
+    metaPixelId: '',
   },
   profile: {
     name: profileData.name,

@@ -249,6 +249,18 @@ export function SettingsManager() {
               <FieldLabel help="e.g. G-XXXXXXXXXX">Google Analytics ID</FieldLabel>
               <input className={inputClass} value={settings.seo.gaMeasurementId} onChange={(e) => updateSeo({ gaMeasurementId: e.target.value })} />
             </div>
+            <div>
+              <FieldLabel help="e.g. AW-1234567890">Google Ads ID</FieldLabel>
+              <input className={inputClass} value={settings.seo.googleAdsId} onChange={(e) => updateSeo({ googleAdsId: e.target.value })} />
+            </div>
+            <div>
+              <FieldLabel help="Conversion label for the inquiry-submitted event.">Ads Conversion Label</FieldLabel>
+              <input className={inputClass} value={settings.seo.googleAdsConversionLabel} onChange={(e) => updateSeo({ googleAdsConversionLabel: e.target.value })} />
+            </div>
+            <div className="sm:col-span-2">
+              <FieldLabel help="Meta (Facebook / Instagram) Pixel ID — enables ad optimisation and retargeting.">Meta Pixel ID</FieldLabel>
+              <input className={inputClass} value={settings.seo.metaPixelId} onChange={(e) => updateSeo({ metaPixelId: e.target.value })} />
+            </div>
             <div className="sm:col-span-2">
               <FieldLabel help="Content value from Google Search Console verification meta tag.">Search Console Verification</FieldLabel>
               <input className={inputClass} value={settings.seo.googleSiteVerification} onChange={(e) => updateSeo({ googleSiteVerification: e.target.value })} />

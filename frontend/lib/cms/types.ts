@@ -31,6 +31,12 @@ export interface CmsSeo {
   twitterCreator: string;
   googleSiteVerification: string;
   gaMeasurementId: string;
+  /** Google Ads conversion ID, e.g. AW-1234567890. Enables ad conversion tracking. */
+  googleAdsId: string;
+  /** Conversion label paired with googleAdsId, fired when an inquiry is submitted. */
+  googleAdsConversionLabel: string;
+  /** Meta (Facebook/Instagram) Pixel ID for ads optimisation and retargeting. */
+  metaPixelId: string;
 }
 
 export interface CmsProfile {

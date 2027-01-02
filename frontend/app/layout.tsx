@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { SiteChrome } from '@/components/layout/SiteChrome';
@@ -7,6 +7,7 @@ import { PublicContentProvider } from '@/components/cms/PublicContentProvider';
 import {
   getPersonSchema,
   getOrganizationSchema,
+  getProfessionalServiceSchema,
   getWebSiteSchema,
   getProfilePageSchema,
 } from '@/lib/seo';
@@ -16,6 +17,11 @@ import { asset } from '@/lib/asset';
 // Content is CMS-driven, so render on demand to reflect edits immediately.
 // The static export build rewrites this value (see scripts/export-static.mjs).
 export const dynamic = 'force-dynamic';
+
+export const viewport: Viewport = {
+  themeColor: '#06070A',
+  colorScheme: 'dark',
+};
 
 const inter = Inter({
   variable: '--font-inter',
@@ -89,7 +95,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const content = getSiteContent();
   const { seo } = content.settings;
-  const jsonLd = [getPersonSchema(), getOrganizationSchema(), getWebSiteSchema(), getProfilePageSchema()];
+  const jsonLd = [
+    getPersonSchema(),
+    getOrganizationSchema(),
+    getProfessionalServiceSchema(),
+    getWebSiteSchema(),
+    getProfilePageSchema(),
+  ];
 
   return (
     <html
@@ -107,18 +119,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
           />
         ))}
-        {seo.gaMeasurementId && (
+        {(seo.gaMeasurementId || seo.googleAdsId) && (
           <>
             <script
               async
-              src={`https://www.googletagmanager.com/gtag/js?id=${seo.gaMeasurementId}`}
+              src={`https://www.googletagmanager.com/gtag/js?id=${seo.gaMeasurementId || seo.googleAdsId}`}
             />
             <script
               dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${seo.gaMeasurementId}');`,
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${seo.gaMeasurementId ? `gtag('config','${seo.gaMeasurementId}');` : ''}${seo.googleAdsId ? `gtag('config','${seo.googleAdsId}');` : ''}`,
               }}
             />
           </>
+        )}
+        {seo.metaPixelId && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${seo.metaPixelId}');fbq('track','PageView');`,
+            }}
+          />
         )}
       </head>
       <body

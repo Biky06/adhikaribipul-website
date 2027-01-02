@@ -21,7 +21,10 @@
     "ogImage": "/logo.png",
     "twitterCreator": "@bipuladhikari",
     "googleSiteVerification": "",
-    "gaMeasurementId": ""
+    "gaMeasurementId": "",
+    "googleAdsId": "",
+    "googleAdsConversionLabel": "",
+    "metaPixelId": ""
   },
   "profile": {
     "name": "Bipul Adhikari",

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Send, CheckCircle2, AlertCircle, Sparkles, Mail, MapPin, Globe } from 'lucide-react';
 import { submitContactInquiry, submitContactInquiryViaRelay } from '@/lib/api';
+import { trackInquiryConversion } from '@/lib/tracking';
 import { Button } from '@/components/ui/Button';
 import { useAIChat } from '@/components/ai/AIChatContext';
 import { useSiteContent, useContact } from '@/components/cms/PublicContentProvider';
@@ -18,6 +19,14 @@ export const ContactForm: React.FC = () => {
   const profile = settings.profile;
   const { budgetRanges } = useContact();
   const defaultBudget = budgetRanges[budgetRanges.length - 1] ?? 'Flexible / Discussion';
+
+  // Ad-platform conversion config (no-op unless IDs are configured in the CMS).
+  const { googleAdsId, googleAdsConversionLabel, metaPixelId } = settings.seo;
+  const adsSendTo = googleAdsId
+    ? googleAdsConversionLabel
+      ? `${googleAdsId}/${googleAdsConversionLabel}`
+      : googleAdsId
+    : undefined;
 
   const projectTypes = [
     ...services.map((s) => s.title),
@@ -92,6 +101,7 @@ export const ContactForm: React.FC = () => {
       if (relay.success) {
         setStatus('success');
         setStatusMessage(relay.message || `Your inquiry was delivered to ${profile.email}.`);
+        trackInquiryConversion({ adsSendTo, metaPixelId });
         setFormData({
           name: '',
           email: '',
@@ -119,6 +129,7 @@ export const ContactForm: React.FC = () => {
         setStatusMessage(
           response.message || 'Thank you for reaching out! Bipul will review your inquiry promptly.'
         );
+        trackInquiryConversion({ adsSendTo, metaPixelId });
         setFormData({
           name: '',
           email: '',
