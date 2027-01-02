@@ -95,6 +95,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark scroll-smooth`}
+      // Browser extensions / theme tools can inject attributes (e.g. data-theme)
+      // onto <html> before React hydrates; ignore those extra attributes.
+      suppressHydrationWarning
     >
       <head>
         {jsonLd.map((schema, idx) => (
