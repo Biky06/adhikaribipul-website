@@ -121,7 +121,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </>
         )}
       </head>
-      <body className="bg-[#06070A] text-[#F5F7FA] font-sans antialiased min-h-screen flex flex-col">
+      <body
+        className="bg-[#06070A] text-[#F5F7FA] font-sans antialiased min-h-screen flex flex-col"
+        // Extensions (theme tools, readers) also inject attributes onto <body>.
+        suppressHydrationWarning
+      >
         <AIChatProvider
           welcome={{
             message: content.nova.welcomeMessage,
