@@ -17,40 +17,20 @@ import {
 import { useAIChat } from '@/components/ai/AIChatContext';
 import { FormattedMessage } from '@/components/ai/AIChatDrawer';
 import { useSiteContent } from '@/components/cms/PublicContentProvider';
+import type { AiMode } from '@/lib/cms/types';
 import { motion } from 'framer-motion';
 import { EXPO_EASE } from '@/components/ui/MotionPrimitives';
 import { asset } from '@/lib/asset';
 
-const QUICK_TOPICS = [
-  {
-    label: 'All 8 Services Overview',
-    prompt: 'What services do Bipul Adhikari and WebCraft Studios offer?',
-  },
-  {
-    label: 'Build a Website / Next.js App',
-    prompt: 'Tell me about your Web Development service, deliverables, tech stack, and timeline.',
-  },
-  {
-    label: 'SaaS Product & Startup MVP',
-    prompt: 'How do you build SaaS Products & MVPs and how long does launch take?',
-  },
-  {
-    label: 'UI/UX Design & Branding',
-    prompt: 'What is included in your UI/UX Design and Branding & Graphic Design services?',
-  },
-  {
-    label: 'AI & Workflow Automation',
-    prompt: 'Can Bipul build a custom AI assistant or workflow automation for my business?',
-  },
-  {
-    label: 'Pricing & Engagement Process',
-    prompt: 'How does pricing work and what is your 7-step delivery process?',
-  },
-];
+const MODE_LABELS: Record<AiMode, string> = {
+  openai: 'Powered by OpenAI',
+  gemini: 'Powered by Gemini',
+  concierge: 'ADK NOVA Knowledge Engine',
+};
 
 export default function AdkNovaPage() {
   const { messages, loading, activeMode, sendMessage, resetChat } = useAIChat();
-  const { services, settings } = useSiteContent();
+  const { services, settings, nova } = useSiteContent();
   const profile = settings.profile;
   const [input, setInput] = useState('');
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -80,16 +60,16 @@ export default function AdkNovaPage() {
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Personal Website AI • {profile.domain}</span>
+            <span>{nova.eyebrow} • {profile.domain}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-            Talk With{' '}
+            {nova.title}{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-blue-400 to-sky-300">
-              ADK NOVA
+              {nova.titleAccent}
             </span>
           </h1>
           <p className="text-sm sm:text-base text-gray-300 max-w-2xl">
-            Ask anything about Bipul Adhikari&apos;s services, WebCraft Studios Pvt. Ltd., deliverables, timelines, or describe your project idea to get an instant recommendation.
+            {nova.subtitle}
           </p>
         </div>
 
@@ -131,7 +111,7 @@ export default function AdkNovaPage() {
               <div>
                 <p className="text-sm font-semibold text-white">Client Service Advisor</p>
                 <p className="text-[11px] text-emerald-400 font-mono">
-                  {activeMode === 'gemini' ? 'Powered by Gemini 3.8 Flash' : 'ADK NOVA Knowledge Engine'}
+                  {MODE_LABELS[activeMode]}
                 </p>
               </div>
             </div>
@@ -141,7 +121,7 @@ export default function AdkNovaPage() {
                 Ask About a Topic
               </p>
               <div className="space-y-1.5">
-                {QUICK_TOPICS.map((topic) => (
+                {nova.quickTopics.map((topic) => (
                   <button
                     key={topic.label}
                     onClick={() => sendMessage(topic.prompt)}
@@ -306,7 +286,7 @@ export default function AdkNovaPage() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask ADK NOVA about web development, UI/UX, SaaS MVPs, AI automation, or your project..."
+                placeholder={nova.inputPlaceholder}
                 disabled={loading}
                 className="flex-1 bg-transparent text-sm text-white placeholder-gray-500 outline-none disabled:opacity-50"
               />

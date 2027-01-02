@@ -5,11 +5,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   LayoutDashboard,
+  Home,
   FolderKanban,
   Wrench,
   Quote,
   Inbox,
   UserCircle,
+  Bot,
+  Mail,
   Settings,
   ShieldCheck,
   LogOut,
@@ -22,11 +25,14 @@ import { adminApi } from '@/lib/cms/adminClient';
 
 const links = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/home', label: 'Home Page', icon: Home },
   { href: '/admin/projects', label: 'Projects', icon: FolderKanban },
   { href: '/admin/services', label: 'Services', icon: Wrench },
   { href: '/admin/testimonials', label: 'Testimonials', icon: Quote },
   { href: '/admin/inquiries', label: 'Inquiries', icon: Inbox },
   { href: '/admin/about', label: 'About Page', icon: UserCircle },
+  { href: '/admin/nova', label: 'ADK NOVA', icon: Bot },
+  { href: '/admin/contact', label: 'Contact Page', icon: Mail },
   { href: '/admin/settings', label: 'Settings', icon: Settings },
   { href: '/admin/security', label: 'Security', icon: ShieldCheck },
 ];

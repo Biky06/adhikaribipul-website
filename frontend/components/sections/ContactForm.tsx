@@ -6,15 +6,7 @@ import { Send, CheckCircle2, AlertCircle, Sparkles, Mail, MapPin, Globe } from '
 import { submitContactInquiry, submitContactInquiryViaRelay } from '@/lib/api';
 import { Button } from '@/components/ui/Button';
 import { useAIChat } from '@/components/ai/AIChatContext';
-import { useSiteContent } from '@/components/cms/PublicContentProvider';
-
-const budgetRanges = [
-  '$1,000 - $3,000',
-  '$3,000 - $7,500',
-  '$7,500 - $15,000',
-  '$15,000+',
-  'Flexible / Discussion',
-];
+import { useSiteContent, useContact } from '@/components/cms/PublicContentProvider';
 
 // Static hosting has no /api/contact, so fall back to a mailto handoff.
 const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true';
@@ -24,6 +16,8 @@ export const ContactForm: React.FC = () => {
   const { openChat } = useAIChat();
   const { services, settings } = useSiteContent();
   const profile = settings.profile;
+  const { budgetRanges } = useContact();
+  const defaultBudget = budgetRanges[budgetRanges.length - 1] ?? 'Flexible / Discussion';
 
   const projectTypes = [
     ...services.map((s) => s.title),
@@ -42,7 +36,7 @@ export const ContactForm: React.FC = () => {
         preselectedService && projectTypes.includes(preselectedService)
           ? preselectedService
           : projectTypes[0],
-      budget: budgetRanges[4],
+      budget: defaultBudget,
       message: prefilledSummary || '',
       _hp_company: '',
     };
@@ -103,7 +97,7 @@ export const ContactForm: React.FC = () => {
           email: '',
           subject: '',
           projectType: projectTypes[0],
-          budget: budgetRanges[4],
+          budget: defaultBudget,
           message: '',
           _hp_company: '',
         });
@@ -130,7 +124,7 @@ export const ContactForm: React.FC = () => {
           email: '',
           subject: '',
           projectType: projectTypes[0],
-          budget: budgetRanges[4],
+          budget: defaultBudget,
           message: '',
           _hp_company: '',
         });

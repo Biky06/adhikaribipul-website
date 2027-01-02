@@ -119,7 +119,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
       </head>
       <body className="bg-[#06070A] text-[#F5F7FA] font-sans antialiased min-h-screen flex flex-col">
-        <AIChatProvider>
+        <AIChatProvider
+          welcome={{
+            message: content.nova.welcomeMessage,
+            followUps: content.nova.welcomeFollowUps,
+          }}
+        >
           <PublicContentProvider content={content}>
             <SiteChrome>{children}</SiteChrome>
           </PublicContentProvider>

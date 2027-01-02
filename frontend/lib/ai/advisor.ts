@@ -2,6 +2,7 @@ import { webCraftServices, type ServiceItem } from '@/lib/data/services';
 import { approachStepsData } from '@/lib/data/approach';
 import { skillCategoriesData } from '@/lib/data/skills';
 import { getSettings, getServices, getProjects } from '@/lib/cms/store';
+import type { AiMode } from '@/lib/cms/types';
 
 export interface AdvisorServiceSummary {
   id: string;
@@ -18,7 +19,7 @@ export interface AdvisorResponse {
   reply: string;
   matchedServices: AdvisorServiceSummary[];
   followUps: string[];
-  mode: 'gemini' | 'concierge';
+  mode: AiMode;
   interactionId?: string;
 }
 

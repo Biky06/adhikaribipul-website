@@ -1,0 +1,42 @@
+{
+  "eyebrow": "Personal Website AI",
+  "title": "Talk With",
+  "titleAccent": "ADK NOVA",
+  "subtitle": "Ask anything about Bipul Adhikari's services, WebCraft Studios Pvt. Ltd., deliverables, timelines, or describe your project idea to get an instant recommendation.",
+  "inputPlaceholder": "Ask ADK NOVA about web development, UI/UX, SaaS MVPs, AI automation, or your project...",
+  "quickTopics": [
+    {
+      "label": "All 8 Services Overview",
+      "prompt": "What services do Bipul Adhikari and WebCraft Studios offer?"
+    },
+    {
+      "label": "Build a Website / Next.js App",
+      "prompt": "Tell me about your Web Development service, deliverables, tech stack, and timeline."
+    },
+    {
+      "label": "SaaS Product & Startup MVP",
+      "prompt": "How do you build SaaS Products & MVPs and how long does launch take?"
+    },
+    {
+      "label": "UI/UX Design & Branding",
+      "prompt": "What is included in your UI/UX Design and Branding & Graphic Design services?"
+    },
+    {
+      "label": "AI & Workflow Automation",
+      "prompt": "Can Bipul build a custom AI assistant or workflow automation for my business?"
+    },
+    {
+      "label": "Pricing & Engagement Process",
+      "prompt": "How does pricing work and what is your 7-step delivery process?"
+    }
+  ],
+  "welcomeMessage": "Hi! I'm **ADK NOVA**, the personal AI concierge for **Bipul Adhikari** (adhikaribipul.com.np) & **WebCraft Studios Pvt. Ltd.**\n\nAsk me about any of our 8 services—Web Development, Custom Software, UI/UX Design, Mobile Apps, Branding, SaaS MVPs, or AI Automation—and I'll share deliverables, tech stacks, and timelines.",
+  "welcomeFollowUps": [
+    "What services do you offer?",
+    "I need a website or SaaS MVP",
+    "Tell me about UI/UX & Branding",
+    "How does WebCraft Studios work?"
+  ],
+  "provider": "openai",
+  "model": "gpt-4o-mini"
+}

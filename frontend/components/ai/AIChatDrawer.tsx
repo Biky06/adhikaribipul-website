@@ -128,7 +128,7 @@ export const AIChatDrawer: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <h3 className="text-sm font-semibold text-white">ADK NOVA</h3>
                       <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
-                        {activeMode === 'gemini' ? 'Gemini 3.8' : 'Live'}
+                        {activeMode === 'openai' ? 'OpenAI' : activeMode === 'gemini' ? 'Gemini' : 'Live'}
                       </span>
                     </div>
                     <p className="text-[11px] text-gray-400">

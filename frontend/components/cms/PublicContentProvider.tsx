@@ -1,11 +1,23 @@
 'use client';
 
 import React, { createContext, useContext } from 'react';
-import type { CmsAbout, CmsSettings, Project, ServiceItem, Testimonial } from '@/lib/cms/types';
+import type {
+  CmsAbout,
+  CmsContact,
+  CmsHome,
+  CmsNova,
+  CmsSettings,
+  Project,
+  ServiceItem,
+  Testimonial,
+} from '@/lib/cms/types';
 
 export interface PublicContent {
   settings: CmsSettings;
   about: CmsAbout;
+  home: CmsHome;
+  contact: CmsContact;
+  nova: CmsNova;
   projects: Project[];
   services: ServiceItem[];
   testimonials: Testimonial[];
@@ -42,4 +54,16 @@ export function useAbout() {
 
 export function useAvailability() {
   return useSiteContent().settings.availability;
+}
+
+export function useHome() {
+  return useSiteContent().home;
+}
+
+export function useContact() {
+  return useSiteContent().contact;
+}
+
+export function useNova() {
+  return useSiteContent().nova;
 }

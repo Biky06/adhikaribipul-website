@@ -14,7 +14,7 @@ import { ServicesHoverList } from '@/components/sections/ServicesHoverList';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { ProjectCard } from '@/components/ui/ProjectCard';
 import { AvailabilityBadge } from '@/components/ui/AvailabilityBadge';
-import { useSiteContent } from '@/components/cms/PublicContentProvider';
+import { useSiteContent, useHome } from '@/components/cms/PublicContentProvider';
 import { useAIChat } from '@/components/ai/AIChatContext';
 import { Reveal, EXPO_EASE } from '@/components/ui/MotionPrimitives';
 import { asset } from '@/lib/asset';
@@ -23,7 +23,18 @@ export default function HomePage() {
   const { openChat } = useAIChat();
   const [heroPrompt, setHeroPrompt] = useState('');
   const { projects, settings } = useSiteContent();
+  const home = useHome();
   const profile = settings.profile;
+
+  const tokens: Record<string, string> = {
+    role: profile.role,
+    founderTitle: profile.founderTitle,
+    companyName: profile.companyName,
+    domain: profile.domain,
+    name: profile.name,
+  };
+  const fill = (value: string) =>
+    value.replace(/\{(\w+)\}/g, (match, key: string) => tokens[key] ?? match);
 
   const featuredProjects = projects.filter((p) => p.featured);
   const largeProject = featuredProjects[0] || projects[0];
@@ -75,15 +86,14 @@ export default function HomePage() {
               </motion.div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight text-white leading-[1.07]">
-                Building Digital Experiences{' '}
+                {home.heroHeadline}{' '}
                 <span className="animate-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-amber-300">
-                  Where Code Meets Creativity.
+                  {home.heroHeadlineAccent}
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg text-gray-300 max-w-xl leading-relaxed">
-                {profile.role}. As the {profile.founderTitle} of{' '}
-                <strong className="text-white font-medium">{profile.companyName}</strong>, I engineer high-performance software systems, AI assistants, UI/UX architectures, and enduring brand identities.
+                {fill(home.heroIntro)}
               </p>
 
               <AvailabilityBadge />
@@ -100,7 +110,7 @@ export default function HomePage() {
                   type="text"
                   value={heroPrompt}
                   onChange={(e) => setHeroPrompt(e.target.value)}
-                  placeholder="Ask ADK NOVA about web dev, SaaS MVPs, UI/UX, or timelines..."
+                  placeholder={home.askPlaceholder}
                   className="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder-gray-400 outline-none py-2"
                 />
                 <button
@@ -108,7 +118,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black text-xs font-semibold shrink-0 transition-all cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Ask AI</span>
+                  <span>{home.askButtonLabel}</span>
                   <Send className="w-3 h-3 hidden sm:inline" />
                 </button>
               </form>
@@ -200,17 +210,17 @@ export default function HomePage() {
               <div className="space-y-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-400 text-xs font-mono uppercase tracking-wider">
                   <Code2 className="w-3.5 h-3.5" />
-                  <span>Selected Portfolio Work</span>
+                  <span>{home.workEyebrow}</span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
-                  Featured Engineering &amp; Design.
+                  {home.workHeadline}
                 </h2>
               </div>
               <Link
                 href="/projects"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors"
               >
-                <span>Explore All Projects</span>
+                <span>{home.workLinkLabel}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </Reveal>
@@ -240,22 +250,22 @@ export default function HomePage() {
           <Reveal>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-mono uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{profile.domain} — Start With AI Or Direct Inquiry</span>
+              <span>{fill(home.ctaBadge)}</span>
             </div>
           </Reveal>
 
           <Reveal delay={0.08}>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-              Have an ambitious idea?<br />
+              {home.ctaHeadline}<br />
               <span className="animate-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-amber-300">
-                Let&apos;s build something exceptional.
+                {home.ctaHeadlineAccent}
               </span>
             </h2>
           </Reveal>
 
           <Reveal delay={0.14}>
             <p className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
-              Chat with ADK NOVA right now to explore services and scope your project, or send a direct inquiry to start collaborating.
+              {fill(home.ctaText)}
             </p>
           </Reveal>
 

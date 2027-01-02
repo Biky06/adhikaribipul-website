@@ -2,28 +2,9 @@
 
 import React, { Suspense } from 'react';
 import { ContactForm } from '@/components/sections/ContactForm';
-import { useProfile } from '@/components/cms/PublicContentProvider';
+import { useProfile, useContact } from '@/components/cms/PublicContentProvider';
 import { Mail, ArrowUpRight, HelpCircle } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, TwitterXIcon, InstagramIcon } from '@/components/ui/Icons';
-
-const faqs = [
-  {
-    q: 'What is your typical project timeline?',
-    a: 'Focused brand identity, UI/UX design, or AI workflow sprints take 1–3 weeks. Production Next.js websites take 2–5 weeks, and SaaS MVPs or custom enterprise software span 3–10 weeks.',
-  },
-  {
-    q: 'How does engagement work with WebCraft Studios?',
-    a: 'We offer both direct consulting partnerships with Bipul and full multidisciplinary squad delivery through WebCraft Studios Pvt. Ltd., complete with milestone tracking and weekly syncs.',
-  },
-  {
-    q: 'Are you available for international projects?',
-    a: 'Yes. While based in Nepal, we partner with clients globally across the US, Europe, Asia, and Australia.',
-  },
-  {
-    q: 'What technologies do you specialize in?',
-    a: 'Next.js, TypeScript, React 19, Node.js, Express, Go, PostgreSQL, Redis, Tailwind CSS, Docker, Figma design systems, and Gemini AI integrations.',
-  },
-];
 
 const channelIconMap = {
   github: GithubIcon,
@@ -35,6 +16,7 @@ const channelIconMap = {
 
 export default function ContactPage() {
   const profile = useProfile();
+  const { faqs } = useContact();
   const channels = profile.socialLinks.filter((link) => link.iconName in channelIconMap);
 
   return (
@@ -47,8 +29,8 @@ export default function ContactPage() {
             '@type': 'FAQPage',
             mainEntity: faqs.map((faq) => ({
               '@type': 'Question',
-              name: faq.q,
-              acceptedAnswer: { '@type': 'Answer', text: faq.a },
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
             })),
           }),
         }}
@@ -105,11 +87,11 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {faqs.map((faq) => (
             <div
-              key={faq.q}
+              key={faq.question}
               className="p-6 rounded-2xl bg-[#0D1017] border border-white/8 space-y-2.5"
             >
-              <h3 className="text-base font-semibold text-white">{faq.q}</h3>
-              <p className="text-sm text-gray-400 leading-relaxed">{faq.a}</p>
+              <h3 className="text-base font-semibold text-white">{faq.question}</h3>
+              <p className="text-sm text-gray-400 leading-relaxed">{faq.answer}</p>
             </div>
           ))}
         </div>

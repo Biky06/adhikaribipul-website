@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import type { AdvisorServiceSummary } from '@/lib/ai/advisor';
+import type { AiMode } from '@/lib/cms/types';
 
 export interface ChatMessage {
   id: string;
@@ -9,25 +10,28 @@ export interface ChatMessage {
   content: string;
   matchedServices?: AdvisorServiceSummary[];
   followUps?: string[];
-  mode?: 'gemini' | 'concierge';
+  mode?: AiMode;
+}
+
+export interface ChatWelcome {
+  message: string;
+  followUps: string[];
 }
 
 interface AIChatContextValue {
   isOpen: boolean;
   messages: ChatMessage[];
   loading: boolean;
-  activeMode: 'gemini' | 'concierge';
+  activeMode: AiMode;
   openChat: (initialQuestion?: string) => void;
   closeChat: () => void;
   sendMessage: (text: string) => Promise<void>;
   resetChat: () => void;
 }
 
-const INITIAL_MESSAGE: ChatMessage = {
-  id: 'welcome',
-  role: 'assistant',
-  content:
-    "Hi! I'm **ADK NOVA**, the personal AI concierge for **Bipul Adhikari** (adhikaribipul.com.np) & **WebCraft Studios Pvt. Ltd.**\n\nAsk me about any of our 8 services—Web Development, Custom Software, UI/UX Design, Mobile Apps, Branding, SaaS MVPs, or AI Automation—and I'll share deliverables, tech stacks, and timelines.",
+const FALLBACK_WELCOME: ChatWelcome = {
+  message:
+    "Hi! I'm **ADK NOVA**, the personal AI concierge for **Bipul Adhikari** & **WebCraft Studios Pvt. Ltd.**\n\nAsk me about any of our 8 services and I'll share deliverables, tech stacks, and timelines.",
   followUps: [
     'What services do you offer?',
     'I need a website or SaaS MVP',
@@ -36,18 +40,31 @@ const INITIAL_MESSAGE: ChatMessage = {
   ],
 };
 
+function buildWelcomeMessage(welcome: ChatWelcome): ChatMessage {
+  return {
+    id: 'welcome',
+    role: 'assistant',
+    content: welcome.message,
+    followUps: welcome.followUps,
+  };
+}
+
 const AIChatContext = createContext<AIChatContextValue | null>(null);
 
 // Static hosting has no /api/chat. The local advisor (lib/ai/advisor.ts) is not
 // browser-safe (it reads CMS content via fs), so we point users to /contact instead.
 const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true';
 
-export const AIChatProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const AIChatProvider: React.FC<{ children: React.ReactNode; welcome?: ChatWelcome }> = ({
+  children,
+  welcome,
+}) => {
+  const seed = welcome ?? FALLBACK_WELCOME;
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [buildWelcomeMessage(seed)]);
   const [loading, setLoading] = useState(false);
   const [interactionId, setInteractionId] = useState<string | null>(null);
-  const [activeMode, setActiveMode] = useState<'gemini' | 'concierge'>('concierge');
+  const [activeMode, setActiveMode] = useState<AiMode>('concierge');
 
   const sendMessage = useCallback(
     async (text: string) => {
@@ -154,9 +171,9 @@ export const AIChatProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const closeChat = useCallback(() => setIsOpen(false), []);
 
   const resetChat = useCallback(() => {
-    setMessages([INITIAL_MESSAGE]);
+    setMessages([buildWelcomeMessage(seed)]);
     setInteractionId(null);
-  }, []);
+  }, [seed]);
 
   return (
     <AIChatContext.Provider

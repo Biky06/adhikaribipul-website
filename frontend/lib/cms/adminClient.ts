@@ -1,6 +1,14 @@
 'use client';
 
-import type { CmsAbout, CmsSettings } from './types';
+import type { CmsAbout, CmsContact, CmsHome, CmsNova, CmsSettings } from './types';
+
+export type EditablePage = 'home' | 'contact' | 'nova';
+
+export interface EditablePageMap {
+  home: CmsHome;
+  contact: CmsContact;
+  nova: CmsNova;
+}
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   let res: Response;
@@ -66,6 +74,15 @@ export const adminApi = {
       method: 'PUT',
       body: JSON.stringify(about),
     }).then((r) => r.about),
+
+  getPage: <K extends EditablePage>(page: K) =>
+    request<{ page: EditablePageMap[K] }>(`/api/admin/pages/${page}`).then((r) => r.page),
+
+  savePage: <K extends EditablePage>(page: K, content: EditablePageMap[K]) =>
+    request<{ page: EditablePageMap[K] }>(`/api/admin/pages/${page}`, {
+      method: 'PUT',
+      body: JSON.stringify(content),
+    }).then((r) => r.page),
 
   passwordStatus: () =>
     request<{ usingDefault: boolean; updatedAt: string | null }>('/api/admin/password'),

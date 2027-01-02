@@ -1,0 +1,27 @@
+{
+  "faqs": [
+    {
+      "question": "What is your typical project timeline?",
+      "answer": "Focused brand identity, UI/UX design, or AI workflow sprints take 1–3 weeks. Production Next.js websites take 2–5 weeks, and SaaS MVPs or custom enterprise software span 3–10 weeks."
+    },
+    {
+      "question": "How does engagement work with WebCraft Studios?",
+      "answer": "We offer both direct consulting partnerships with Bipul and full multidisciplinary squad delivery through WebCraft Studios Pvt. Ltd., complete with milestone tracking and weekly syncs."
+    },
+    {
+      "question": "Are you available for international projects?",
+      "answer": "Yes. While based in Nepal, we partner with clients globally across the US, Europe, Asia, and Australia."
+    },
+    {
+      "question": "What technologies do you specialize in?",
+      "answer": "Next.js, TypeScript, React 19, Node.js, Express, Go, PostgreSQL, Redis, Tailwind CSS, Docker, Figma design systems, and modern AI integrations."
+    }
+  ],
+  "budgetRanges": [
+    "$1,000 - $3,000",
+    "$3,000 - $7,500",
+    "$7,500 - $15,000",
+    "$15,000+",
+    "Flexible / Discussion"
+  ]
+}

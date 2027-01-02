@@ -75,6 +75,58 @@ export interface CmsAbout {
   approachSteps: ApproachStep[];
 }
 
+/** Which engine answered (or would answer) an ADK NOVA chat turn. */
+export type AiMode = 'openai' | 'gemini' | 'concierge';
+
+/** Editable hero + closing copy for the Home page. */
+export interface CmsHome {
+  heroHeadline: string;
+  heroHeadlineAccent: string;
+  /** Supports {role}, {founderTitle}, {companyName} and {domain} tokens. */
+  heroIntro: string;
+  askPlaceholder: string;
+  askButtonLabel: string;
+  workEyebrow: string;
+  workHeadline: string;
+  workLinkLabel: string;
+  ctaBadge: string;
+  ctaHeadline: string;
+  ctaHeadlineAccent: string;
+  ctaText: string;
+}
+
+export interface CmsFaqItem {
+  question: string;
+  answer: string;
+}
+
+/** Editable copy for the Contact page. */
+export interface CmsContact {
+  faqs: CmsFaqItem[];
+  budgetRanges: string[];
+}
+
+export interface CmsNovaTopic {
+  label: string;
+  prompt: string;
+}
+
+/** Editable copy and AI engine settings for the ADK NOVA page. */
+export interface CmsNova {
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  subtitle: string;
+  inputPlaceholder: string;
+  quickTopics: CmsNovaTopic[];
+  welcomeMessage: string;
+  welcomeFollowUps: string[];
+  /** Preferred engine; ADK NOVA falls back to the other, then to the built-in knowledge engine. */
+  provider: 'openai' | 'gemini';
+  /** Model id sent to the selected provider. */
+  model: string;
+}
+
 export interface Testimonial {
   id: string;
   name: string;

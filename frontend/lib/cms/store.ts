@@ -3,6 +3,9 @@ import path from 'path';
 import type {
   AdminCredential,
   CmsAbout,
+  CmsContact,
+  CmsHome,
+  CmsNova,
   CmsSettings,
   Testimonial,
   Inquiry,
@@ -11,6 +14,9 @@ import type {
 } from './types';
 import {
   defaultAbout,
+  defaultContact,
+  defaultHome,
+  defaultNova,
   defaultSettings,
   defaultProjects,
   defaultServices,
@@ -87,6 +93,45 @@ export function saveAboutContent(content: CmsAbout): CmsAbout {
   return writeJson('about', content);
 }
 
+/* ------------------------------- Page copy ---------------------------------- */
+
+export function getHomeContent(): CmsHome {
+  const stored = readJson<Partial<CmsHome>>('home', defaultHome);
+  return { ...defaultHome, ...stored };
+}
+
+export function saveHomeContent(content: CmsHome): CmsHome {
+  return writeJson('home', content);
+}
+
+export function getContactContent(): CmsContact {
+  const stored = readJson<Partial<CmsContact>>('contact', defaultContact);
+  return {
+    faqs: Array.isArray(stored.faqs) ? stored.faqs : defaultContact.faqs,
+    budgetRanges: Array.isArray(stored.budgetRanges) ? stored.budgetRanges : defaultContact.budgetRanges,
+  };
+}
+
+export function saveContactContent(content: CmsContact): CmsContact {
+  return writeJson('contact', content);
+}
+
+export function getNovaContent(): CmsNova {
+  const stored = readJson<Partial<CmsNova>>('nova', defaultNova);
+  return {
+    ...defaultNova,
+    ...stored,
+    quickTopics: Array.isArray(stored.quickTopics) ? stored.quickTopics : defaultNova.quickTopics,
+    welcomeFollowUps: Array.isArray(stored.welcomeFollowUps)
+      ? stored.welcomeFollowUps
+      : defaultNova.welcomeFollowUps,
+  };
+}
+
+export function saveNovaContent(content: CmsNova): CmsNova {
+  return writeJson('nova', content);
+}
+
 /* -------------------------------- Collections -------------------------------- */
 
 export function getProjects(): Project[] {
@@ -156,6 +201,9 @@ export function saveAdminCredential(credential: AdminCredential): AdminCredentia
 export interface SiteContent {
   settings: CmsSettings;
   about: CmsAbout;
+  home: CmsHome;
+  contact: CmsContact;
+  nova: CmsNova;
   projects: Project[];
   services: ServiceItem[];
   testimonials: Testimonial[];
@@ -165,6 +213,9 @@ export function getSiteContent(): SiteContent {
   return {
     settings: getSettings(),
     about: getAboutContent(),
+    home: getHomeContent(),
+    contact: getContactContent(),
+    nova: getNovaContent(),
     projects: getProjects(),
     services: getServices(),
     testimonials: getTestimonials().filter((t) => t.featured),
