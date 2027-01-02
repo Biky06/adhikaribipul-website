@@ -84,6 +84,17 @@ export const ContactForm: React.FC = () => {
     );
   };
 
+  const resetForm = () =>
+    setFormData({
+      name: '',
+      email: '',
+      subject: '',
+      projectType: projectTypes[0],
+      budget: defaultBudget,
+      message: '',
+      _hp_company: '',
+    });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -93,62 +104,41 @@ export const ContactForm: React.FC = () => {
       return;
     }
 
-    if (IS_STATIC_EXPORT) {
-      setIsLoading(true);
-      const relay = await submitContactInquiryViaRelay(formData);
-      setIsLoading(false);
+    setIsLoading(true);
+    setStatus('idle');
 
+    // Preferred path: store the inquiry in the CMS through the backend API.
+    const response = await submitContactInquiry(formData);
+    if (response.success) {
+      setStatus('success');
+      setStatusMessage(
+        response.message || 'Thank you for reaching out! Bipul will review your inquiry promptly.'
+      );
+      trackInquiryConversion({ adsSendTo, metaPixelId });
+      resetForm();
+      setIsLoading(false);
+      return;
+    }
+
+    // Static hosting has no CMS backend — fall back to the email relay, then mailto.
+    if (IS_STATIC_EXPORT) {
+      const relay = await submitContactInquiryViaRelay(formData);
       if (relay.success) {
         setStatus('success');
         setStatusMessage(relay.message || `Your inquiry was delivered to ${profile.email}.`);
         trackInquiryConversion({ adsSendTo, metaPixelId });
-        setFormData({
-          name: '',
-          email: '',
-          subject: '',
-          projectType: projectTypes[0],
-          budget: defaultBudget,
-          message: '',
-          _hp_company: '',
-        });
+        resetForm();
+        setIsLoading(false);
         return;
       }
-
-      // Relay unavailable — hand the composed message to the visitor's mail app.
+      setIsLoading(false);
       openMailFallback();
       return;
     }
 
-    setIsLoading(true);
-    setStatus('idle');
-
-    try {
-      const response = await submitContactInquiry(formData);
-      if (response.success) {
-        setStatus('success');
-        setStatusMessage(
-          response.message || 'Thank you for reaching out! Bipul will review your inquiry promptly.'
-        );
-        trackInquiryConversion({ adsSendTo, metaPixelId });
-        setFormData({
-          name: '',
-          email: '',
-          subject: '',
-          projectType: projectTypes[0],
-          budget: defaultBudget,
-          message: '',
-          _hp_company: '',
-        });
-      } else {
-        setStatus('error');
-        setStatusMessage(response.error || 'Failed to submit inquiry. Please try again.');
-      }
-    } catch {
-      setStatus('error');
-      setStatusMessage(`Network error occurred. Please email ${profile.email} directly.`);
-    } finally {
-      setIsLoading(false);
-    }
+    setStatus('error');
+    setStatusMessage(response.error || 'Failed to submit inquiry. Please try again.');
+    setIsLoading(false);
   };
 
   return (

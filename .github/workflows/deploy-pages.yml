@@ -36,6 +36,9 @@ jobs:
           # Repo secret: routes contact-form inquiries to the owner's inbox
           # from static hosting, which has no /api/contact.
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
+          # POST inquiries to the CMS backend so they show up under Inquiries.
+          # Override with a repo variable (Settings > Variables > API_BASE_URL).
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.API_BASE_URL || 'https://adhikaribipul-site.onrender.com' }}
           # Serve from the custom-domain root instead of the /<repo> sub-path.
           CUSTOM_DOMAIN: 'true'
         run: node scripts/export-static.mjs

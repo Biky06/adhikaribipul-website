@@ -15,11 +15,19 @@ interface ContactResponse {
   inquiryId?: string;
 }
 
+/**
+ * Base URL of the CMS backend. Empty = same-origin (the full server build).
+ * On static hosting (GitHub Pages) set NEXT_PUBLIC_API_BASE_URL to the running
+ * server so inquiries are stored in the CMS instead of going through an
+ * email-only relay.
+ */
+const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || '').replace(/\/+$/, '');
+
 export async function submitContactInquiry(
   payload: ContactSubmissionPayload
 ): Promise<ContactResponse> {
   try {
-    const res = await fetch('/api/contact', {
+    const res = await fetch(`${API_BASE}/api/contact`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
