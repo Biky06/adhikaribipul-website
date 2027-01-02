@@ -15,7 +15,7 @@ services:
     dockerContext: ./frontend
     plan: free
     healthCheckPath: /
-    autoDeploy: true
+    autoDeployTrigger: commit
     envVars:
       # Admin CMS login — Render prompts for this on apply (pick a real password;
       # you can change it later from Admin -> Security).
