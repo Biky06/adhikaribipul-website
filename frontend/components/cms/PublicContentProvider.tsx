@@ -1,10 +1,11 @@
 'use client';
 
 import React, { createContext, useContext } from 'react';
-import type { CmsSettings, Project, ServiceItem, Testimonial } from '@/lib/cms/types';
+import type { CmsAbout, CmsSettings, Project, ServiceItem, Testimonial } from '@/lib/cms/types';
 
 export interface PublicContent {
   settings: CmsSettings;
+  about: CmsAbout;
   projects: Project[];
   services: ServiceItem[];
   testimonials: Testimonial[];
@@ -33,6 +34,10 @@ export function useSiteContent(): PublicContent {
 
 export function useProfile() {
   return useSiteContent().settings.profile;
+}
+
+export function useAbout() {
+  return useSiteContent().about;
 }
 
 export function useAvailability() {

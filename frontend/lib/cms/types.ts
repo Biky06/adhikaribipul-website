@@ -1,7 +1,11 @@
 import type { Project, ProjectCategory } from '@/lib/data/projects';
 import type { ServiceItem } from '@/lib/data/services';
+import type { TimelineMilestone } from '@/lib/data/timeline';
+import type { SkillCategoryGroup } from '@/lib/data/skills';
+import type { ApproachStep } from '@/lib/data/approach';
 
 export type { Project, ProjectCategory, ServiceItem };
+export type { TimelineMilestone, SkillCategoryGroup, ApproachStep };
 
 export type SocialIcon = 'github' | 'linkedin' | 'twitter' | 'instagram' | 'mail' | 'external';
 
@@ -62,6 +66,13 @@ export interface CmsSettings {
   seo: CmsSeo;
   profile: CmsProfile;
   availability: CmsAvailability;
+}
+
+/** The About page sections that aren't part of the profile: journey, skills and process. */
+export interface CmsAbout {
+  timeline: TimelineMilestone[];
+  skillGroups: SkillCategoryGroup[];
+  approachSteps: ApproachStep[];
 }
 
 export interface Testimonial {

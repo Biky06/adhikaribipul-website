@@ -1,6 +1,6 @@
 'use client';
 
-import type { CmsSettings } from './types';
+import type { CmsAbout, CmsSettings } from './types';
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   let res: Response;
@@ -58,6 +58,14 @@ export const adminApi = {
       method: 'PUT',
       body: JSON.stringify(settings),
     }).then((r) => r.settings),
+
+  getAbout: () => request<{ about: CmsAbout }>('/api/admin/about').then((r) => r.about),
+
+  saveAbout: (about: CmsAbout) =>
+    request<{ about: CmsAbout }>('/api/admin/about', {
+      method: 'PUT',
+      body: JSON.stringify(about),
+    }).then((r) => r.about),
 
   passwordStatus: () =>
     request<{ usingDefault: boolean; updatedAt: string | null }>('/api/admin/password'),

@@ -9,6 +9,7 @@ import {
   Wrench,
   Quote,
   Inbox,
+  UserCircle,
   Settings,
   ShieldCheck,
   LogOut,
@@ -25,6 +26,7 @@ const links = [
   { href: '/admin/services', label: 'Services', icon: Wrench },
   { href: '/admin/testimonials', label: 'Testimonials', icon: Quote },
   { href: '/admin/inquiries', label: 'Inquiries', icon: Inbox },
+  { href: '/admin/about', label: 'About Page', icon: UserCircle },
   { href: '/admin/settings', label: 'Settings', icon: Settings },
   { href: '/admin/security', label: 'Security', icon: ShieldCheck },
 ];

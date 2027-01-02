@@ -1,7 +1,10 @@
 import { profileData } from '@/lib/data/profile';
 import { projectsData } from '@/lib/data/projects';
 import { servicesData } from '@/lib/data/services';
-import type { CmsSettings, Testimonial, Inquiry, Project, ServiceItem } from './types';
+import { timelineData } from '@/lib/data/timeline';
+import { skillCategoriesData } from '@/lib/data/skills';
+import { approachStepsData } from '@/lib/data/approach';
+import type { CmsAbout, CmsSettings, Testimonial, Inquiry, Project, ServiceItem } from './types';
 
 export const defaultSettings: CmsSettings = {
   seo: {
@@ -59,6 +62,13 @@ export const defaultSettings: CmsSettings = {
 
 export const defaultProjects: Project[] = projectsData;
 export const defaultServices: ServiceItem[] = servicesData;
+
+// About page sections, seeded from the original hardcoded data.
+export const defaultAbout: CmsAbout = {
+  timeline: timelineData,
+  skillGroups: skillCategoriesData,
+  approachSteps: approachStepsData,
+};
 
 // Testimonials start empty so the owner can publish only genuine client endorsements.
 export const defaultTestimonials: Testimonial[] = [];

@@ -2,17 +2,22 @@
 
 import React, { useState } from 'react';
 import { skillCategoriesData } from '@/lib/data/skills';
+import { useAbout } from '@/components/cms/PublicContentProvider';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EXPO_EASE } from '@/components/ui/MotionPrimitives';
 
 export const SkillCategory: React.FC = () => {
-  const [activeTab, setActiveTab] = useState(skillCategoriesData[0].id);
-  const activeGroup = skillCategoriesData.find((g) => g.id === activeTab) || skillCategoriesData[0];
+  const { skillGroups } = useAbout();
+  const groups = skillGroups.length > 0 ? skillGroups : skillCategoriesData;
+  const [activeTab, setActiveTab] = useState(groups[0]?.id ?? '');
+  const activeGroup = groups.find((g) => g.id === activeTab) || groups[0];
+
+  if (!activeGroup) return null;
 
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap gap-2">
-        {skillCategoriesData.map((group) => {
+        {groups.map((group) => {
           const isSelected = group.id === activeTab;
           return (
             <button

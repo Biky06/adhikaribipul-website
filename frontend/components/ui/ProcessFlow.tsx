@@ -2,18 +2,23 @@
 
 import React, { useState } from 'react';
 import { approachStepsData } from '@/lib/data/approach';
+import { useAbout } from '@/components/cms/PublicContentProvider';
 import { CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EXPO_EASE } from '@/components/ui/MotionPrimitives';
 
 export const ProcessFlow: React.FC = () => {
+  const { approachSteps } = useAbout();
+  const steps = approachSteps.length > 0 ? approachSteps : approachStepsData;
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeStep = approachStepsData[activeIndex];
+  const activeStep = steps[activeIndex] || steps[0];
+
+  if (!activeStep) return null;
 
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-        {approachStepsData.map((item, idx) => {
+        {steps.map((item, idx) => {
           const isActive = idx === activeIndex;
           return (
             <button

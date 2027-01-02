@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import type {
   AdminCredential,
+  CmsAbout,
   CmsSettings,
   Testimonial,
   Inquiry,
@@ -9,6 +10,7 @@ import type {
   ServiceItem,
 } from './types';
 import {
+  defaultAbout,
   defaultSettings,
   defaultProjects,
   defaultServices,
@@ -68,6 +70,21 @@ export function getSettings(): CmsSettings {
 
 export function saveSettings(settings: CmsSettings): CmsSettings {
   return writeJson('settings', settings);
+}
+
+/* ----------------------------------- About ----------------------------------- */
+
+export function getAboutContent(): CmsAbout {
+  const stored = readJson<Partial<CmsAbout>>('about', defaultAbout);
+  return {
+    timeline: Array.isArray(stored.timeline) ? stored.timeline : defaultAbout.timeline,
+    skillGroups: Array.isArray(stored.skillGroups) ? stored.skillGroups : defaultAbout.skillGroups,
+    approachSteps: Array.isArray(stored.approachSteps) ? stored.approachSteps : defaultAbout.approachSteps,
+  };
+}
+
+export function saveAboutContent(content: CmsAbout): CmsAbout {
+  return writeJson('about', content);
 }
 
 /* -------------------------------- Collections -------------------------------- */
@@ -138,6 +155,7 @@ export function saveAdminCredential(credential: AdminCredential): AdminCredentia
 
 export interface SiteContent {
   settings: CmsSettings;
+  about: CmsAbout;
   projects: Project[];
   services: ServiceItem[];
   testimonials: Testimonial[];
@@ -146,6 +164,7 @@ export interface SiteContent {
 export function getSiteContent(): SiteContent {
   return {
     settings: getSettings(),
+    about: getAboutContent(),
     projects: getProjects(),
     services: getServices(),
     testimonials: getTestimonials().filter((t) => t.featured),

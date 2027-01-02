@@ -1,0 +1,339 @@
+{
+  "timeline": [
+    {
+      "year": "2024 - Present",
+      "period": "Ongoing",
+      "role": "Founder & Chief Executive Officer",
+      "organization": "WebCraft Studios Pvt. Ltd.",
+      "category": "Venture",
+      "description": "Established WebCraft Studios as a full-cycle digital development and creative agency. Directing technical strategy, client architectures, product roadmaps, and full-stack engineering delivery for enterprise and startup clients.",
+      "highlights": [
+        "Spearheading custom web systems, mobile applications, and AI automations",
+        "Created proprietary client portal architecture and standardized rapid MVP pipelines",
+        "Scaling international client partnerships and leading engineering quality control"
+      ],
+      "technologies": [
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "Docker",
+        "Figma",
+        "Gemini AI"
+      ]
+    },
+    {
+      "year": "2023 - 2024",
+      "period": "Product Development",
+      "role": "Full-Stack Developer & Product Designer",
+      "organization": "Independent Projects & Digital Ventures",
+      "category": "Leadership",
+      "description": "Engineered internal SaaS tools, open-source component initiatives, and modern telemetry applications. Focused on edge-computing paradigms and hyper-responsive user interfaces.",
+      "highlights": [
+        "Developed Aura UI Design System and PulseEngine telemetry collection service",
+        "Designed end-to-end brand identity and web experiences for tech ventures",
+        "Refined 7-step digital delivery methodology to bridge design and engineering gaps"
+      ],
+      "technologies": [
+        "TypeScript",
+        "React",
+        "Go",
+        "Redis",
+        "Tailwind CSS",
+        "Framer Motion"
+      ]
+    },
+    {
+      "year": "2021 - 2023",
+      "period": "Client Engineering",
+      "role": "Software Developer & Graphic Designer",
+      "organization": "Freelance & Contract Work",
+      "category": "Freelance",
+      "description": "Partnered directly with international founders, local companies, and creative studios to deliver bespoke websites, high-converting digital products, and brand identity packages.",
+      "highlights": [
+        "Delivered 30+ client web projects maintaining 95+ Core Web Vitals benchmarks",
+        "Created comprehensive brand identity manuals and vector graphic assets for emerging startups",
+        "Mastered modern full-stack workflows across React, Node.js, and Cloud services"
+      ],
+      "technologies": [
+        "JavaScript",
+        "React",
+        "HTML5/CSS3",
+        "Adobe Illustrator",
+        "Photoshop",
+        "Figma"
+      ]
+    },
+    {
+      "year": "2019 - 2021",
+      "period": "Foundational Journey",
+      "role": "Code & Visual Design Exploration",
+      "organization": "Self-Directed Engineering & Academic Foundations",
+      "category": "Foundation",
+      "description": "Began deep-dive immersion into computer programming, algorithmic logic, computer systems, and digital graphic design. Cultivated the dual-discipline perspective of code craftsmanship and visual hierarchy.",
+      "highlights": [
+        "Built early web experiments, interactive scripts, and algorithmic data structures",
+        "Studied typography, grid theory, color psychology, and interface design principles",
+        "Committed to the philosophy of combining Code + Design + Business"
+      ],
+      "technologies": [
+        "C/C++",
+        "Python",
+        "HTML/CSS",
+        "JavaScript",
+        "Vector Illustration"
+      ]
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "development",
+      "title": "Software & Web Development",
+      "badge": "Code Architecture",
+      "description": "Writing scalable, maintainable, and type-safe systems that prioritize runtime performance and clean abstractions.",
+      "skills": [
+        {
+          "name": "TypeScript",
+          "category": "Development",
+          "proficiency": 95,
+          "level": "Expert",
+          "description": "Strict typing, generic abstractions, modern ES2024+"
+        },
+        {
+          "name": "JavaScript (ES6+)",
+          "category": "Development",
+          "proficiency": 98,
+          "level": "Expert",
+          "description": "Async patterns, event loops, DOM performance"
+        },
+        {
+          "name": "React & React 19",
+          "category": "Development",
+          "proficiency": 95,
+          "level": "Expert",
+          "description": "Server components, hooks, concurrent rendering"
+        },
+        {
+          "name": "Next.js (App Router)",
+          "category": "Development",
+          "proficiency": 94,
+          "level": "Expert",
+          "description": "SSR, SSG, Edge functions, Route Handlers, SEO"
+        },
+        {
+          "name": "Node.js & Express",
+          "category": "Development",
+          "proficiency": 90,
+          "level": "Advanced",
+          "description": "REST APIs, middleware security, microservices, auth"
+        },
+        {
+          "name": "HTML5 & Modern CSS",
+          "category": "Development",
+          "proficiency": 98,
+          "level": "Expert",
+          "description": "Semantic structure, CSS variables, container queries, a11y"
+        },
+        {
+          "name": "Tailwind CSS",
+          "category": "Development",
+          "proficiency": 96,
+          "level": "Expert",
+          "description": "Design token mapping, responsive layouts, micro-animations"
+        },
+        {
+          "name": "PostgreSQL, SQLite & Redis",
+          "category": "Development",
+          "proficiency": 86,
+          "level": "Advanced",
+          "description": "Schema normalization, indexing, query optimization"
+        },
+        {
+          "name": "REST & GraphQL APIs",
+          "category": "Development",
+          "proficiency": 92,
+          "level": "Expert",
+          "description": "Contract-first design, OpenAPI, rate limiting"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "UI/UX & Graphic Design",
+      "badge": "Visual Craft",
+      "description": "Sculpting high-precision interfaces, visual languages, and brand identities with obsessive attention to spatial geometry and typography.",
+      "skills": [
+        {
+          "name": "UI / UX Architecture",
+          "category": "Design",
+          "proficiency": 94,
+          "level": "Expert",
+          "description": "User flows, information hierarchy, spatial density"
+        },
+        {
+          "name": "Graphic Design & Vector Art",
+          "category": "Design",
+          "proficiency": 92,
+          "level": "Expert",
+          "description": "Visual composition, marketing collaterals, iconography"
+        },
+        {
+          "name": "Brand Identity Systems",
+          "category": "Design",
+          "proficiency": 90,
+          "level": "Advanced",
+          "description": "Logomark creation, typography scales, brand manuals"
+        },
+        {
+          "name": "Interactive Prototyping",
+          "category": "Design",
+          "proficiency": 92,
+          "level": "Advanced",
+          "description": "Figma interactive components, high-fidelity user testing"
+        },
+        {
+          "name": "Design Systems & Tokens",
+          "category": "Design",
+          "proficiency": 93,
+          "level": "Expert",
+          "description": "8px spatial grid, multi-mode themes, synchronized code tokens"
+        },
+        {
+          "name": "Motion Design (Framer Motion)",
+          "category": "Design",
+          "proficiency": 88,
+          "level": "Advanced",
+          "description": "Physics springs, layout transitions, orchestrations"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Tools, AI, Cloud & DevOps",
+      "badge": "Ecosystem",
+      "description": "Leveraging AI SDKs, cloud networks, and developer toolchains to automate workflows and deploy resilient applications.",
+      "skills": [
+        {
+          "name": "Gemini AI & LLM Integration",
+          "category": "Tools & Infrastructure",
+          "proficiency": 92,
+          "level": "Expert",
+          "description": "Conversational AI assistants, workflow automation, structured output"
+        },
+        {
+          "name": "Git & GitHub",
+          "category": "Tools & Infrastructure",
+          "proficiency": 94,
+          "level": "Expert",
+          "description": "Branching strategies, code reviews, CI/CD workflows"
+        },
+        {
+          "name": "Figma",
+          "category": "Tools & Infrastructure",
+          "proficiency": 96,
+          "level": "Expert",
+          "description": "Auto-layout, variant properties, variable tokens, Dev Mode"
+        },
+        {
+          "name": "Adobe Creative Cloud",
+          "category": "Tools & Infrastructure",
+          "proficiency": 90,
+          "level": "Advanced",
+          "description": "Illustrator, Photoshop, digital asset production"
+        },
+        {
+          "name": "Docker & Containerization",
+          "category": "Tools & Infrastructure",
+          "proficiency": 82,
+          "level": "Proficient",
+          "description": "Multi-stage builds, isolated dev environments"
+        },
+        {
+          "name": "Vercel, Cloudflare & AWS",
+          "category": "Tools & Infrastructure",
+          "proficiency": 88,
+          "level": "Advanced",
+          "description": "Edge networks, DNS management, serverless deployments"
+        }
+      ]
+    }
+  ],
+  "approachSteps": [
+    {
+      "step": "01",
+      "name": "Discover",
+      "tagline": "Deconstruct the Core Objectives",
+      "description": "Deep dive into the problem space, target audience psychology, business economics, and competitive benchmarks to pinpoint the exact leverage points.",
+      "deliverables": [
+        "Stakeholder alignment",
+        "User persona mapping",
+        "Technical constraints analysis"
+      ]
+    },
+    {
+      "step": "02",
+      "name": "Plan",
+      "tagline": "Architect System & Strategy",
+      "description": "Formulate the architectural blueprint, data schema contracts, technology stack selection, and milestone delivery roadmap before writing a single line of code.",
+      "deliverables": [
+        "System architecture diagram",
+        "Milestone timeline",
+        "Database ERD specification"
+      ]
+    },
+    {
+      "step": "03",
+      "name": "Design",
+      "tagline": "Sculpt the Visual Language",
+      "description": "Translate structural requirements into high-fidelity UI systems, interactive Figma prototypes, motion curves, and accessible typography hierarchies.",
+      "deliverables": [
+        "Design system tokens",
+        "High-fidelity Figma mockups",
+        "Interactive motion prototypes"
+      ]
+    },
+    {
+      "step": "04",
+      "name": "Build",
+      "tagline": "Engineer with Precision",
+      "description": "Write clean, modular, and type-safe code using modern frameworks. Implement fluid micro-interactions, responsive grids, and resilient backend pipelines.",
+      "deliverables": [
+        "Production Next.js / TypeScript code",
+        "Modular component library",
+        "RESTful / GraphQL APIs"
+      ]
+    },
+    {
+      "step": "05",
+      "name": "Test",
+      "tagline": "Stress & Accessibility Audits",
+      "description": "Rigorously test for cross-browser visual fidelity, Core Web Vitals speed, automated end-to-end user paths, security validations, and WCAG accessibility.",
+      "deliverables": [
+        "Cross-device QA report",
+        "Lighthouse 95+ verification",
+        "Edge-case validation"
+      ]
+    },
+    {
+      "step": "06",
+      "name": "Launch",
+      "tagline": "Deploy with Zero Downtime",
+      "description": "Configure production edge CDN caching, automated CI/CD pipelines, DNS records, SSL certifications, and analytics monitoring for a spotless debut.",
+      "deliverables": [
+        "CI/CD pipeline configuration",
+        "SSL & DNS certification",
+        "Telemetry & error monitoring"
+      ]
+    },
+    {
+      "step": "07",
+      "name": "Improve",
+      "tagline": "Iterate on Real Telemetry",
+      "description": "Continuously measure real user behavior, conversion funnels, and system performance metrics to implement deliberate iterative enhancements.",
+      "deliverables": [
+        "Telemetry analytics reviews",
+        "Performance micro-optimizations",
+        "Feature iteration roadmap"
+      ]
+    }
+  ]
+}

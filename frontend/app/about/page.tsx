@@ -8,7 +8,7 @@ import { ProcessFlow } from '@/components/ui/ProcessFlow';
 import { SkillCategory } from '@/components/ui/SkillCategory';
 import { Button } from '@/components/ui/Button';
 import { useAIChat } from '@/components/ai/AIChatContext';
-import { useProfile } from '@/components/cms/PublicContentProvider';
+import { useAbout, useProfile } from '@/components/cms/PublicContentProvider';
 import { AvailabilityBadge } from '@/components/ui/AvailabilityBadge';
 import { motion } from 'framer-motion';
 import { Reveal, EXPO_EASE } from '@/components/ui/MotionPrimitives';
@@ -17,6 +17,8 @@ import { asset } from '@/lib/asset';
 export default function AboutPage() {
   const { openChat } = useAIChat();
   const profile = useProfile();
+  const about = useAbout();
+  const timeline = about.timeline.length > 0 ? about.timeline : timelineData;
 
   return (
     <div className="py-12 sm:py-20 space-y-24 sm:space-y-28">
@@ -170,7 +172,7 @@ export default function AboutPage() {
         </Reveal>
 
         <div className="space-y-6">
-          {timelineData.map((item, idx) => (
+          {timeline.map((item, idx) => (
             <Reveal
               key={item.year}
               delay={idx * 0.08}
