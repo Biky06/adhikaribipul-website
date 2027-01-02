@@ -23,6 +23,10 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 # Ships .next, node_modules, public/, content/ and next.config.ts.
 COPY --from=build /app/ ./
+# Kept separate from the mounted data volume so the entrypoint can seed it.
+COPY --from=build /app/content /app/content-seed
+COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+RUN sed -i 's/\r$//' /app/docker-entrypoint.sh && chmod +x /app/docker-entrypoint.sh
 EXPOSE 3000
-# Hosts inject PORT; default to 3000 locally.
-CMD ["sh", "-c", "npx next start -p ${PORT:-3000}"]
+# Hosts inject PORT; default to 3000 locally. Seeds the data volume, then starts.
+CMD ["/app/docker-entrypoint.sh"]
