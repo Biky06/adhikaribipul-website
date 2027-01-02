@@ -38,8 +38,7 @@ export function AdminSidebar() {
 
   const logout = async () => {
     await adminApi.logout();
-    router.push('/admin/login');
-    router.refresh();
+    router.replace('/admin/login');
   };
 
   const Nav = (

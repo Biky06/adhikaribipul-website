@@ -31,8 +31,7 @@ export function LoginForm() {
     try {
       await adminApi.login(password);
       const next = searchParams.get('next') || '/admin';
-      router.push(next);
-      router.refresh();
+      router.replace(next);
     } catch (err) {
       setError((err as Error).message);
       setLoading(false);
