@@ -17,22 +17,24 @@ services:
     healthCheckPath: /
     autoDeploy: true
     envVars:
-      # Admin CMS login (change the password from Admin -> Security after first login).
+      # Admin CMS login — Render prompts for this on apply (pick a real password;
+      # you can change it later from Admin -> Security).
       - key: ADMIN_PASSWORD
         sync: false
       - key: ADMIN_SESSION_SECRET
         generateValue: true
-      # ADK NOVA — pick the engine on Admin -> ADK NOVA.
+      # Optional — add values later in the dashboard. Empty = ADK NOVA answers
+      # from the built-in knowledge base and inquiries are not emailed.
       - key: OPENAI_API_KEY
-        sync: false
+        value: ""
       - key: GEMINI_API_KEY
-        sync: false
-      # Inquiry notifications (configure Resend OR the SMTP_* trio).
+        value: ""
+      - key: RESEND_API_KEY
+        value: ""
+      # Inquiry notifications (fill SMTP_* in the dashboard instead if you prefer).
       - key: MAIL_TO
         value: contact.bipuladk@gmail.com
       - key: MAIL_FROM
         value: no-reply@adhikaribipul.com.np
       - key: MAIL_AUTO_REPLY
         value: "true"
-      - key: RESEND_API_KEY
-        sync: false
