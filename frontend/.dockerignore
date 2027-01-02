@@ -1,0 +1,11 @@
+node_modules
+.next
+.next-export
+out
+npm-debug.log*
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+Dockerfile
+.dockerignore

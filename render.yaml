@@ -1,0 +1,38 @@
+# Render Blueprint — hosts the full Next.js app (public site + admin CMS + API).
+# Deploy: Render Dashboard -> New -> Blueprint -> pick this repo.
+# The disk keeps content/*.json (including inquiries.json) alive across restarts.
+# Note: persistent disks require a paid instance type; on the free tier the CMS
+# data resets on every deploy/restart.
+services:
+  - type: web
+    name: adhikaribipul-site
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: starter
+    healthCheckPath: /
+    autoDeploy: true
+    disk:
+      name: cms-content
+      mountPath: /app/content
+      sizeGB: 1
+    envVars:
+      # Admin CMS login (change the password from Admin -> Security after first login).
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true
+      # ADK NOVA — pick the engine on Admin -> ADK NOVA.
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      # Inquiry notifications (configure Resend OR the SMTP_* trio).
+      - key: MAIL_TO
+        value: contact.bipuladk@gmail.com
+      - key: MAIL_FROM
+        value: no-reply@adhikaribipul.com.np
+      - key: MAIL_AUTO_REPLY
+        value: "true"
+      - key: RESEND_API_KEY
+        sync: false
