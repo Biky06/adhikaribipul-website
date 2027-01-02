@@ -45,7 +45,7 @@
     "companyTagline": "We Craft Ideas Into Reality.",
     "companyUrl": "https://webcraftstudios.com",
     "location": "Pokhara, Nepal (Available Worldwide)",
-    "email": "keyapi522@gmail.com",
+    "email": "contact.bipuladk@gmail.com",
     "editorialQuote": "I don't just build websites. I build digital experiences.",
     "editorialParagraphs": [
       "The modern digital landscape is saturated with generic templates and disconnected interfaces. True impact happens when clean code, deliberate design, and product intuition operate in complete harmony.",
@@ -61,8 +61,8 @@
       },
       {
         "name": "LinkedIn",
-        "url": "https://linkedin.com/in/bipuladhikari",
-        "handle": "/in/bipuladhikari",
+        "url": "https://www.linkedin.com/in/bipul-adhikari-829089315",
+        "handle": "/in/bipul-adhikari-829089315",
         "iconName": "linkedin"
       },
       {
@@ -72,6 +72,12 @@
         "iconName": "twitter"
       },
       {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/bipuladhikari135",
+        "handle": "@bipuladhikari135",
+        "iconName": "instagram"
+      },
+      {
         "name": "WebCraft Studios",
         "url": "https://webcraftstudios.com",
         "handle": "webcraftstudios.com",
@@ -79,8 +85,8 @@
       },
       {
         "name": "Email",
-        "url": "mailto:keyapi522@gmail.com",
-        "handle": "keyapi522@gmail.com",
+        "url": "mailto:contact.bipuladk@gmail.com",
+        "handle": "contact.bipuladk@gmail.com",
         "iconName": "mail"
       }
     ],

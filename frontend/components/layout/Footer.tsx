@@ -3,8 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Mail, Sparkles, Lock } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, TwitterXIcon } from '@/components/ui/Icons';
+import { ArrowUpRight, Mail, Sparkles } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, TwitterXIcon, InstagramIcon } from '@/components/ui/Icons';
 import { useAIChat } from '@/components/ai/AIChatContext';
 import { useProfile } from '@/components/cms/PublicContentProvider';
 import { asset } from '@/lib/asset';
@@ -13,11 +13,9 @@ const socialIconMap = {
   github: GithubIcon,
   linkedin: LinkedinIcon,
   twitter: TwitterXIcon,
+  instagram: InstagramIcon,
   mail: Mail,
 } as const;
-
-// Static export has no admin/server routes, so hide the CMS link.
-const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true';
 
 export const Footer: React.FC = () => {
   const { openChat } = useAIChat();
@@ -178,16 +176,6 @@ export const Footer: React.FC = () => {
             <p className="font-mono text-gray-400">
               Engineered by WebCraft Studios Pvt. Ltd.
             </p>
-            {!IS_STATIC_EXPORT && (
-              <Link
-                href="/admin/login"
-                className="inline-flex items-center gap-1.5 font-mono text-gray-500 hover:text-amber-300 transition-colors"
-                aria-label="Admin CMS login"
-              >
-                <Lock className="w-3 h-3" />
-                <span>Admin</span>
-              </Link>
-            )}
           </div>
         </div>
       </div>

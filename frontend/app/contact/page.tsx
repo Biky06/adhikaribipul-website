@@ -4,7 +4,7 @@ import React, { Suspense } from 'react';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { useProfile } from '@/components/cms/PublicContentProvider';
 import { Mail, ArrowUpRight, HelpCircle } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, TwitterXIcon } from '@/components/ui/Icons';
+import { GithubIcon, LinkedinIcon, TwitterXIcon, InstagramIcon } from '@/components/ui/Icons';
 
 const faqs = [
   {
@@ -29,6 +29,7 @@ const channelIconMap = {
   github: GithubIcon,
   linkedin: LinkedinIcon,
   twitter: TwitterXIcon,
+  instagram: InstagramIcon,
   mail: Mail,
 } as const;
 

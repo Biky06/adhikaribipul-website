@@ -327,7 +327,7 @@ export function SettingsManager() {
             </div>
             <JsonEditor
               label="Social Links (JSON)"
-              help='Array of { name, url, handle, iconName } — iconName: github | linkedin | twitter | mail | external'
+              help='Array of { name, url, handle, iconName } — iconName: github | linkedin | twitter | instagram | mail | external'
               value={settings.profile.socialLinks}
               onChange={(v) => updateProfile({ socialLinks: v as CmsSettings['profile']['socialLinks'] })}
             />

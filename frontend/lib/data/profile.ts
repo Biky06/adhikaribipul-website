@@ -2,7 +2,7 @@ export interface SocialLink {
   name: string;
   url: string;
   handle: string;
-  iconName: 'github' | 'linkedin' | 'twitter' | 'mail' | 'external';
+  iconName: 'github' | 'linkedin' | 'twitter' | 'instagram' | 'mail' | 'external';
 }
 
 export interface ProfileData {
@@ -48,7 +48,7 @@ export const profileData: ProfileData = {
   companyTagline: 'We Craft Ideas Into Reality.',
   companyUrl: 'https://webcraftstudios.com',
   location: 'Pokhara, Nepal (Available Worldwide)',
-  email: 'keyapi522@gmail.com',
+  email: 'contact.bipuladk@gmail.com',
   editorialQuote: "I don't just build websites. I build digital experiences.",
   editorialParagraphs: [
     'The modern digital landscape is saturated with generic templates and disconnected interfaces. True impact happens when clean code, deliberate design, and product intuition operate in complete harmony.',
@@ -57,10 +57,11 @@ export const profileData: ProfileData = {
   ],
   socialLinks: [
     { name: 'GitHub', url: 'https://github.com/bipuladhikari', handle: '@bipuladhikari', iconName: 'github' },
-    { name: 'LinkedIn', url: 'https://linkedin.com/in/bipuladhikari', handle: '/in/bipuladhikari', iconName: 'linkedin' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/bipul-adhikari-829089315', handle: '/in/bipul-adhikari-829089315', iconName: 'linkedin' },
     { name: 'Twitter / X', url: 'https://x.com/bipuladhikari', handle: '@bipuladhikari', iconName: 'twitter' },
+    { name: 'Instagram', url: 'https://www.instagram.com/bipuladhikari135', handle: '@bipuladhikari135', iconName: 'instagram' },
     { name: 'WebCraft Studios', url: 'https://webcraftstudios.com', handle: 'webcraftstudios.com', iconName: 'external' },
-    { name: 'Email', url: 'mailto:keyapi522@gmail.com', handle: 'keyapi522@gmail.com', iconName: 'mail' },
+    { name: 'Email', url: 'mailto:contact.bipuladk@gmail.com', handle: 'contact.bipuladk@gmail.com', iconName: 'mail' },
   ],
   stats: [
     { value: '5+', label: 'Years Crafting Systems', helper: 'Code & Visual Design' },

@@ -3,7 +3,7 @@ import type { ServiceItem } from '@/lib/data/services';
 
 export type { Project, ProjectCategory, ServiceItem };
 
-export type SocialIcon = 'github' | 'linkedin' | 'twitter' | 'mail' | 'external';
+export type SocialIcon = 'github' | 'linkedin' | 'twitter' | 'instagram' | 'mail' | 'external';
 
 export interface CmsSocialLink {
   name: string;
